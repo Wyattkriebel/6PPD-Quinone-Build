@@ -1,0 +1,309 @@
+{
+  "settings": {
+    "n_poses": 8,
+    "energy_window": 1.5,
+    "max_rotamers": 15,
+    "donor_types": [
+      "ASN",
+      "GLN",
+      "SER",
+      "THR",
+      "TYR",
+      "TRP",
+      "HIS",
+      "ARG",
+      "LYS"
+    ],
+    "clash_cutoff_A": 2.6
+  },
+  "scaffolds": [
+    {
+      "scaffold": "4IAW",
+      "best_affinity": -7.1,
+      "poses": [
+        {
+          "pose": 1,
+          "affinity": -7.1,
+          "carbonyls": [
+            {
+              "carbonyl": 1,
+              "best_score": 1.0,
+              "position": "A40",
+              "residue": "ARG",
+              "rotamer": 2,
+              "h_distance_A": 1.71,
+              "n_placements_tried": 1856,
+              "n_clash_free": 531
+            },
+            {
+              "carbonyl": 2,
+              "best_score": 0.408,
+              "position": "S136",
+              "residue": "THR",
+              "rotamer": 4,
+              "h_distance_A": 2.36,
+              "n_placements_tried": 1856,
+              "n_clash_free": 531
+            }
+          ],
+          "n_addressable": 1
+        },
+        {
+          "pose": 2,
+          "affinity": -6.93,
+          "carbonyls": [
+            {
+              "carbonyl": 1,
+              "best_score": 1.0,
+              "position": "R36",
+              "residue": "THR",
+              "rotamer": 4,
+              "h_distance_A": 1.86,
+              "n_placements_tried": 2204,
+              "n_clash_free": 559
+            },
+            {
+              "carbonyl": 2,
+              "best_score": 1.0,
+              "position": "A40",
+              "residue": "LYS",
+              "rotamer": 8,
+              "h_distance_A": 1.78,
+              "n_placements_tried": 2204,
+              "n_clash_free": 559
+            }
+          ],
+          "n_addressable": 2
+        },
+        {
+          "pose": 3,
+          "affinity": -6.83,
+          "carbonyls": [
+            {
+              "carbonyl": 1,
+              "best_score": 1.0,
+              "position": "A40",
+              "residue": "ARG",
+              "rotamer": 2,
+              "h_distance_A": 1.73,
+              "n_placements_tried": 2088,
+              "n_clash_free": 561
+            },
+            {
+              "carbonyl": 2,
+              "best_score": 0.337,
+              "position": "S136",
+              "residue": "THR",
+              "rotamer": 4,
+              "h_distance_A": 2.41,
+              "n_placements_tried": 2088,
+              "n_clash_free": 561
+            }
+          ],
+          "n_addressable": 1
+        },
+        {
+          "pose": 4,
+          "affinity": -6.24,
+          "carbonyls": [
+            {
+              "carbonyl": 1,
+              "best_score": 1.0,
+              "position": "Y106",
+              "residue": "TYR",
+              "rotamer": 9,
+              "h_distance_A": 1.9,
+              "n_placements_tried": 1972,
+              "n_clash_free": 467
+            },
+            {
+              "carbonyl": 2,
+              "best_score": 0.603,
+              "position": "F123",
+              "residue": "SER",
+              "rotamer": 4,
+              "h_distance_A": 2.3,
+              "n_placements_tried": 1972,
+              "n_clash_free": 467
+            }
+          ],
+          "n_addressable": 2
+        },
+        {
+          "pose": 5,
+          "affinity": -6.09,
+          "carbonyls": [
+            {
+              "carbonyl": 1,
+              "best_score": 0.533,
+              "position": "S134",
+              "residue": "THR",
+              "rotamer": 3,
+              "h_distance_A": 1.94,
+              "n_placements_tried": 1856,
+              "n_clash_free": 504
+            },
+            {
+              "carbonyl": 2,
+              "best_score": 0.604,
+              "position": "A40",
+              "residue": "LYS",
+              "rotamer": 8,
+              "h_distance_A": 2.25,
+              "n_placements_tried": 1856,
+              "n_clash_free": 504
+            }
+          ],
+          "n_addressable": 2
+        },
+        {
+          "pose": 6,
+          "affinity": -5.96,
+          "carbonyls": [
+            {
+              "carbonyl": 1,
+              "best_score": 1.0,
+              "position": "Q33",
+              "residue": "LYS",
+              "rotamer": 13,
+              "h_distance_A": 1.77,
+              "n_placements_tried": 1856,
+              "n_clash_free": 526
+            },
+            {
+              "carbonyl": 2,
+              "best_score": 0.746,
+              "position": "A40",
+              "residue": "ASN",
+              "rotamer": 11,
+              "h_distance_A": 2.23,
+              "n_placements_tried": 1856,
+              "n_clash_free": 526
+            }
+          ],
+          "n_addressable": 2
+        },
+        {
+          "pose": 7,
+          "affinity": -6.46,
+          "carbonyls": [
+            {
+              "carbonyl": 1,
+              "best_score": 1.0,
+              "position": "F123",
+              "residue": "THR",
+              "rotamer": 3,
+              "h_distance_A": 2.1,
+              "n_placements_tried": 2088,
+              "n_clash_free": 471
+            },
+            {
+              "carbonyl": 2,
+              "best_score": 0.883,
+              "position": "S136",
+              "residue": "ASN",
+              "rotamer": 0,
+              "h_distance_A": 1.88,
+              "n_placements_tried": 2088,
+              "n_clash_free": 471
+            }
+          ],
+          "n_addressable": 2
+        },
+        {
+          "pose": 8,
+          "affinity": -6.36,
+          "carbonyls": [
+            {
+              "carbonyl": 1,
+              "best_score": 1.0,
+              "position": "R36",
+              "residue": "THR",
+              "rotamer": 4,
+              "h_distance_A": 1.92,
+              "n_placements_tried": 1972,
+              "n_clash_free": 598
+            },
+            {
+              "carbonyl": 2,
+              "best_score": 1.0,
+              "position": "A40",
+              "residue": "SER",
+              "rotamer": 0,
+              "h_distance_A": 1.96,
+              "n_placements_tried": 1972,
+              "n_clash_free": 598
+            }
+          ],
+          "n_addressable": 2
+        }
+      ],
+      "recommended_pose": 2,
+      "max_addressable": 2,
+      "total_hbond_potential": 2.0
+    },
+    {
+      "scaffold": "1RBP",
+      "best_affinity": -8.62,
+      "poses": [
+        {
+          "pose": 1,
+          "affinity": -8.62,
+          "carbonyls": [
+            {
+              "carbonyl": 1,
+              "best_score": 0.358,
+              "position": "Y133",
+              "residue": "LYS",
+              "rotamer": 10,
+              "h_distance_A": 2.19,
+              "n_placements_tried": 2784,
+              "n_clash_free": 598
+            },
+            {
+              "carbonyl": 2,
+              "best_score": 1.0,
+              "position": "A57",
+              "residue": "THR",
+              "rotamer": 5,
+              "h_distance_A": 1.79,
+              "n_placements_tried": 2784,
+              "n_clash_free": 598
+            }
+          ],
+          "n_addressable": 1
+        },
+        {
+          "pose": 2,
+          "affinity": -7.35,
+          "carbonyls": [
+            {
+              "carbonyl": 1,
+              "best_score": 0.219,
+              "position": "Q98",
+              "residue": "LYS",
+              "rotamer": 13,
+              "h_distance_A": 2.49,
+              "n_placements_tried": 2784,
+              "n_clash_free": 598
+            },
+            {
+              "carbonyl": 2,
+              "best_score": 1.0,
+              "position": "A57",
+              "residue": "THR",
+              "rotamer": 3,
+              "h_distance_A": 1.85,
+              "n_placements_tried": 2784,
+              "n_clash_free": 598
+            }
+          ],
+          "n_addressable": 1
+        }
+      ],
+      "recommended_pose": 1,
+      "max_addressable": 1,
+      "total_hbond_potential": 1.36
+    }
+  ]
+}

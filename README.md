@@ -18,78 +18,70 @@ predicted selectivity against the near-identical parent compound 6PPD —
 together with a bench plan for testing it and an explicit account of what
 the numbers can and cannot support.
 
-### The candidates
+### The candidate
 
-Two, because absolute performance and design-attributable gain land on
-different proteins — and conflating those would misrepresent the result.
-All numbers below are from the **official AutoDock Vina v1.2.7 binary**
-re-docking both ligands into both structures with its own search
-(exhaustiveness 32, 3 seeds, spread ≤0.07 kcal/mol).
+**An engineered lipocalin-2 Anticalin (PDB 4IAW) carrying A40R and T52R,
+plus a rotamer repack of the native Gln33.** Two substitutions.
 
-| | 6PPD-Q wild type | 6PPD-Q designed | Δaffinity | selectivity wt → designed |
-|---|---|---|---|---|
-| **1RBP + M73N** | −9.73 | **−9.78** | −0.05 | −0.76 → **−0.82** |
-| **4IAW + V167W, A40R, F123Y, Y106F** | −7.41 | **−8.29** | **−0.87** | −0.47 → **−0.86** |
+Measured by the **official AutoDock Vina v1.2.7 binary** re-docking both
+ligands into both structures with its own search (exhaustiveness 32, 3 seeds,
+spread 0.02 kcal/mol):
 
-* **Best absolute predicted binder: 1RBP (human RBP4) + M73N** — but its
-  gain over wild type is only −0.05, so **nearly all of that performance is
-  inherited from the natural scaffold, not contributed by the design.**
-* **Largest design-attributable gain: 4IAW (an engineered lipocalin-2
-  Anticalin) + four mutations** — −0.87 kcal/mol affinity and −0.39
-  selectivity over its own wild type. This is where pocket redesign actually
-  moved something.
-
-### The mechanism does not hold up
-
-Stage 12 re-checked the hydrogen bonds with explicit hydrogens and an angular
-criterion, instead of the heavy-atom distance window the design objective
-had been rewarding. The result is a **negative** one and it is reported as
-such:
-
-| structure | claimed (distance only) | verified | refuted |
+| | 6PPD-Q | 6PPD | selectivity |
 |---|---|---|---|
-| 1RBP designed | 4 | 1 | 3 |
-| 4IAW designed | 4 | 0 | 3 |
+| wild type 4IAW | −7.41 | −6.94 | −0.47 |
+| **designed** | **−8.24** | −7.34 | **−0.90** |
 
-Asn73 — the entire stated rationale for the 1RBP M73N design — is refuted at
-D–H···O angles of 48° and 94°. These are amide and guanidinium donors whose
-hydrogen positions are fixed by planarity, so that is a verdict, not an
-artefact of hydrogen placement. The single verified hydrogen bond in 1RBP
-(Arg121) is present in the wild type too.
+* **Affinity improves by 0.83 kcal/mol** and **selectivity roughly doubles**,
+  both reproducible to 0.02 kcal/mol across seeds.
+* **The mechanism is verified, not asserted.** An independent audit using
+  Meeko-placed hydrogens finds **Arg40 NH2 donating to a quinone carbonyl at
+  H···O 1.75 Å and D–H···O 168.5°** — a near-ideal hydrogen bond. The
+  guanidinium group is planar, so those hydrogen positions are fixed by
+  geometry rather than chosen, which makes this a conclusive measurement.
+  The wild type has **zero** verified hydrogen bonds to either carbonyl.
+* The bond is to a carbonyl **6PPD does not possess**, which is the whole
+  selectivity rationale, now realised rather than claimed.
 
-So the carbonyl-recognition story that motivated the whole design is **not
-supported by the models as built.** The Vina affinity change for 4IAW stands
-— it comes from shape and packing, not from these contacts — but the
-selectivity rationale, which rested on reading the two carbonyls that 6PPD
-lacks, does not.
-
-Short MD (0.5 ns x 2 replicas, Amber14/GBn2) agrees. Of 4IAW's four
-designed side chains only F123Y holds its modelled rotamer; **A40R — the
-residue credited with the carbonyl hydrogen bond — swings freely** (chi1 sd
-46–70 degrees), and the V167W indole moves ~4 A. The fold itself is fine:
-CA RMSD and pocket volume match the wild type, so this is not a stability
-problem, just bulky side chains not staying where a rotamer library put
-them.
-
-### The ligand is racemic, and one scaffold cares
-
-6PPD-quinone has an unspecified stereocentre; the contaminant is racemic.
-Stages 1–9 unknowingly docked racemic ensembles. Resolving them:
-
-| structure | (R) | (S) | preference |
-|---|---|---|---|
-| 1RBP designed | −7.97 | −9.42 | **(S) by 1.45** |
-| 4IAW designed | −7.81 | −7.64 | (R) by 0.17 |
-
-1RBP discriminates between enantiomers by more than any design effect in this
-project. On racemate only ~half the ligand is the good binder, worth ~0.4
-kcal/mol on an apparent Kd. 4IAW is indifferent, which makes it the cleaner
-candidate to interpret.
+**The honest limitation:** short MD (0.5 ns x 2 replicas) shows Arg40's side
+chain sampling widely (chi1 sd 43-56 deg, RMSD up to 8 A) while the fold
+itself stays put. The hydrogen bond is geometrically real and reachable, but
+a long arginine will form it transiently and pay entropy to hold it, so a
+number measured on one static pose is an upper bound. Pinning the
+guanidinium with a neighbouring acidic residue, or taking the shorter
+asparagine route available in an alternative pose, is the obvious follow-up.
 
 Scores are AutoDock Vina units. They rank candidates; **they are not
-predicted binding free energies and no Kd is claimed.** Full numbers are in
-**[docs/04-results.md](docs/04-results.md)**; the bench path is in
+predicted binding free energies and no Kd is claimed.** A selectivity of
+0.90 kcal/mol is about 4-fold — real, reproducible, mechanistically
+explained, and still well short of what a field sensor needs. Full numbers in
+**[docs/04-results.md](docs/04-results.md)**; bench path in
 **[docs/05-validation-plan.md](docs/05-validation-plan.md)**.
+
+### How it was reached, after a failure
+
+The first redesign round produced larger apparent gains with **no real
+mechanism**: an audit with explicit hydrogens refuted almost every hydrogen
+bond it claimed, including the one the whole design rested on (48° and 94°).
+Three changes turned that around, and they are the transferable part:
+
+1. **A directional hydrogen-bond term in the objective.** Vina's own
+   hydrogen-bond term is a function of distance *only* — it has no angular
+   dependence — so optimising it, even at r = 1.0000 against the reference
+   binary, cannot produce directional recognition. `ppdq/hbond.py` places
+   polar hydrogens explicitly and scores distance *and* angle.
+2. **Choosing the binding mode, not just the positions.** With geometry in
+   the objective, the best-scoring pose turned out to present its carbonyls
+   where nothing could reach them. A survey over all poses within
+   1.5 kcal/mol × every position × every donor type × every rotamer
+   (`--design-pose addressable`) found modes where both carbonyls are
+   reachable. An unreachable carbonyl cannot be recognised at any cost.
+3. **Anchoring rather than weighting.** A hydrogen-bond reward worth
+   2.5 kcal/mol loses to packing terms worth five, so the scan kept trading
+   recognition away. `--anchor-hbonds` forces the reaching mutations in as a
+   constraint; `--anchor-donors rigid` restricts them to donors whose
+   hydrogens are fixed by planarity, after MD showed that Lys and Thr
+   anchors are floppy enough to make their bonds transient.
 
 ### The methodological result
 

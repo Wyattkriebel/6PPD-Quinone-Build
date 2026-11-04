@@ -24,7 +24,7 @@ from pathlib import Path
 import numpy as np
 from rdkit import Chem
 
-from ppdq import design, dock, ligand, pocket, rotamers, scoring
+from ppdq import design, dock, hbond, ligand, pocket, rotamers, scoring
 from ppdq import pdbtools as pt
 
 
@@ -44,12 +44,13 @@ def prep_ligand(name: str, n_confs: int):
     return mol, strain
 
 
-def dock_into(atoms, mol, strain, centre, edge, n_starts, seed=20261103):
+def dock_into(atoms, mol, strain, centre, edge, n_starts, seed=20261103,
+              max_out=5):
     receptor = scoring.type_protein(atoms)
     box = dock.Box.cubic(centre, edge=edge)
     poses, _ = dock.dock(mol, receptor, box, conf_strain=strain,
                          n_starts=n_starts, seed=seed)
-    top = dock.finalize(poses, mol, receptor, max_out=5)
+    top = dock.finalize(poses, mol, receptor, max_out=max_out)
     return receptor, top
 
 
@@ -95,6 +96,21 @@ def main() -> None:
     ap.add_argument("--max-rotamers", type=int, default=25)
     ap.add_argument("--accept-starts", type=int, default=14,
                     help="docking starts used in the accept/reject loop")
+    ap.add_argument("--anchor-donors", choices=("any", "rigid"), default="any",
+                    help="'rigid' restricts anchors to donors whose hydrogen "
+                         "positions are fixed by planarity (Asn/Gln/Trp/His); "
+                         "MD showed Lys and Thr anchors are floppy, so their "
+                         "hydrogen bonds would be transient")
+    ap.add_argument("--anchor-hbonds", type=int, default=0,
+                    help="force in this many carbonyl hydrogen-bond anchor "
+                         "mutations before the general scan (anchor-and-grow)")
+    ap.add_argument("--design-pose", choices=("best", "addressable"),
+                    default="best",
+                    help="design against the best-scoring pose, or the one "
+                         "whose carbonyls are reachable by a designed donor")
+    ap.add_argument("--pose-window", type=float, default=1.5,
+                    help="kcal/mol window of poses considered for "
+                         "--design-pose addressable")
     ap.add_argument("--selectivity-weight", type=float, default=1.0,
                     help="weight on discriminating 6PPD-quinone from 6PPD")
     args = ap.parse_args()
@@ -130,9 +146,54 @@ def main() -> None:
     edge = max(20.0, chosen["fit"]["ligand_max_dim_A"] + 8.0)
 
     print("docking 6PPD-quinone into the wild-type pocket ...")
-    wt_rec, wt_top = dock_into(atoms, qmol, qstrain, centre, edge, args.n_starts)
+    wt_rec, wt_top = dock_into(atoms, qmol, qstrain, centre, edge,
+                               args.n_starts, max_out=10)
     wt_pose = wt_top[0]
+
+    RIGID_DONORS = ("ASN", "GLN", "TRP", "HIS")
+    anchor_types = (RIGID_DONORS if args.anchor_donors == "rigid"
+                    else design.DONOR_TYPES)
+    addressable: list = []
+    if args.design_pose == "addressable":
+        # Design against the binding mode whose carbonyls can actually be
+        # reached, not merely the best-scoring one. A pose a few tenths of a
+        # kcal/mol down that presents both carbonyls to designable positions
+        # is worth far more than the optimum that presents neither: with a
+        # directional objective, an unreachable carbonyl cannot be recognised
+        # at all.
+        lib_tmp = rotamers.RotamerLibrary.load(
+            args.root / "data" / "rotamers.npz")
+        best_aff = wt_top[0].affinity
+        ranked = []
+        print(f"  surveying {len(wt_top)} poses for carbonyl addressability")
+        for pi, cand in enumerate(wt_top):
+            if cand.affinity - best_aff > args.pose_window:
+                continue
+            found = design.addressable_hbonds(
+                atoms, cand.coords[o_idx], lib_tmp,
+                lig_coords=cand.coords, max_rotamers=15,
+                donor_types=anchor_types,
+            )
+            n_ok = sum(1 for f in found if f["best_score"] >= 0.5)
+            total = sum(f["best_score"] for f in found)
+            ranked.append((n_ok, total, -cand.affinity, pi, cand, found))
+            print(f"    pose {pi + 1} ({cand.affinity:6.2f}): "
+                  f"{n_ok}/{len(o_idx)} addressable, potential {total:.2f}")
+        if ranked:
+            ranked.sort(reverse=True)
+            n_ok, total, _, pi, cand, found = ranked[0]
+            wt_pose = cand
+            print(f"  -> designing against pose {pi + 1} "
+                  f"({cand.affinity:.2f}, {n_ok}/{len(o_idx)} addressable, "
+                  f"potential {total:.2f})")
+            addressable = found
+            for f in found:
+                if f["best_score"] > 0:
+                    print(f"       O{f['carbonyl']}: {f['best_score']:.2f} "
+                          f"reachable from {f['position']} as {f['residue']}")
+
     wt_q_o = wt_pose.coords[o_idx]
+    design_pose_coords = wt_pose.coords.copy()
     print(f"  best WT pose: {wt_pose.affinity:.2f} "
           f"(strain {wt_pose.strain:.2f})")
 
@@ -200,10 +261,47 @@ def main() -> None:
               f"sel {sel:+5.2f}  objective {obj:6.2f}")
         return aq, ap, obj
 
+    # ---- anchor-and-grow -------------------------------------------------
+    # A weighted hydrogen-bond reward loses to packing terms worth several
+    # kcal/mole, so the scan passes over the very mutations that deliver the
+    # geometry. Forcing the anchors in first turns recognition from something
+    # the objective trades away into a constraint it must satisfy.
+    anchors: list = []
+    if args.anchor_hbonds and addressable:
+        by_label = {p.label: p for p in positions}
+        wanted = sorted((f for f in addressable if f["best_score"] >= 0.5),
+                        key=lambda f: -f["best_score"])[: args.anchor_hbonds]
+        for f in wanted:
+            pos = by_label.get(f["position"])
+            if pos is None or pos.wt in design.PROTECTED_WT:
+                continue
+            resname, ri = f["residue"], f["rotamer"]
+            coords = rotamers.to_global(lib.rotamers[resname][ri],
+                                        pos.n, pos.ca, pos.c)
+            hb, strong, _ = design.directional_hbonds(
+                design._as_atom_array(resname, lib.atom_names[resname],
+                                      coords, pos.chain, pos.resseq),
+                wt_q_o, backbone={"N": pos.n, "CA": pos.ca, "C": pos.c})
+            opt = design.Option(resname, ri, coords, 0.0, 0.0, 0,
+                                hb_score=hb, hb_strong=strong)
+            anchors.append(design.Mutation(pos, resname, opt, 0.0, 0))
+        if anchors:
+            print(f"\nanchors forced in: "
+                  f"{', '.join(m.name for m in anchors)} "
+                  f"(directional HB "
+                  f"{sum(m.option.hb_score for m in anchors):.2f})")
+            muts = [m for m in muts
+                    if m.position.resseq not in
+                    {a.position.resseq for a in anchors}]
+
     print("\nvalidating each candidate by blind re-docking ...")
     print("      (objective = affinity(6PPD-Q) + w x selectivity, lower better)")
     _, _, base_obj = measured(atoms, "wild type")
-    kept: list = []
+    kept: list = list(anchors)
+    if anchors:
+        anchored_atoms, _ = design.apply_mutations(atoms, kept, lib)
+        _, _, base_obj = measured(anchored_atoms,
+                                  "+anchors " + "+".join(m.name for m in kept))
     accept_log: list[dict] = []
     for cand in muts:
         trial = kept + [cand]
@@ -247,6 +345,16 @@ def main() -> None:
     dock.write_poses(mut_top, qmol, out_dir / f"{chosen['pdb']}_designed_6PPDQ.sdf")
     dock.write_poses(wt_top, qmol, out_dir / f"{chosen['pdb']}_wt_6PPDQ.sdf")
 
+    # Did the designed protein keep the binding mode it was designed for?
+    intended_rmsd = float(np.sqrt(
+        ((mut_pose.coords - design_pose_coords) ** 2).sum(axis=1).mean()))
+    best_intended = min(
+        float(np.sqrt(((p.coords - design_pose_coords) ** 2).sum(axis=1).mean()))
+        for p in mut_top)
+    print(f"\nintended binding mode: top re-docked pose is "
+          f"{intended_rmsd:.2f} A from it "
+          f"(best of top {len(mut_top)}: {best_intended:.2f} A)")
+
     mut_q_o = mut_pose.coords[o_idx]
     wt_metrics = interface_metrics(wt_pose.coords, lig_typed, atoms, wt_q_o)
     mut_metrics = interface_metrics(mut_pose.coords, lig_typed, mutant_atoms,
@@ -267,6 +375,13 @@ def main() -> None:
         "design_trace": trace,
         "acceptance_log": accept_log,
         "discrimination_cap": design.DISCRIMINATION_CAP,
+        "design_pose_mode": args.design_pose,
+        "anchor_mutations": [m.name for m in anchors],
+        "anchor_donor_policy": args.anchor_donors,
+        "addressability": addressable,
+        "intended_pose_rmsd_top": round(intended_rmsd, 2),
+        "intended_pose_rmsd_best_of_top": round(best_intended, 2),
+        "intended_pose_retained": bool(best_intended < 2.0),
         "hbond_bonus_used": args.hbond_bonus,
         "selectivity_weight_used": args.selectivity_weight,
         "charge_burial_penalty": design.CHARGE_BURIAL_PENALTY,

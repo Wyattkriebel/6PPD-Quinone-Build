@@ -1,0 +1,90 @@
+designing on 4IAW chain A (lipocalin)
+  ENGINEERED HUMAN LIPOCALIN 2 (C26) IN COMPLEX WITH Y-DTPA
+  WT docking: 6PPD-Q -6.91, 6PPD -5.92, selectivity -0.99
+
+preparing ligands ...
+docking 6PPD-quinone into the wild-type pocket ...
+  surveying 10 poses for carbonyl addressability
+    pose 1 ( -7.10): 0/2 addressable, potential 0.09
+    pose 2 ( -6.93): 0/2 addressable, potential 0.07
+    pose 3 ( -6.85): 0/2 addressable, potential 0.08
+    pose 4 ( -6.26): 0/2 addressable, potential 0.09
+    pose 5 ( -6.29): 0/2 addressable, potential 0.00
+    pose 6 ( -6.36): 0/2 addressable, potential 0.03
+    pose 7 ( -5.75): 1/2 addressable, potential 1.15
+    pose 8 ( -6.01): 0/2 addressable, potential 0.00
+    pose 9 ( -5.95): 1/2 addressable, potential 1.00
+    pose 10 ( -6.00): 0/2 addressable, potential 0.46
+  -> designing against pose 7 (-5.75, 1/2 addressable, potential 1.15)
+       O1: 1.00 reachable from Q33 as GLN
+       O2: 0.15 reachable from A40 as GLN
+  best WT pose: -5.75 (strain 0.02)
+docking 6PPD into the wild-type pocket (counter-screen) ...
+  best WT 6PPD pose: -6.10
+
+18 pocket-lining residues, 17 designable (Q33, R36, A40, R43, L48, T52, M81, F83, Y106, F123, K125, Q127, Y132, S134, S136, H165, V167)
+
+scanning design alphabet x rotamers ...
+      pass 1: A40->R  obj -2.49  HB 0.58(1)  discrim +1.00  desolv +0.39
+      pass 1: R43->W  obj -1.06  HB 0.00(0)  discrim +0.26
+      pass 1: T52->R  obj -4.08  HB 0.60(1)  discrim +0.00  desolv +0.93
+      pass 1: M81->R  obj -1.47  HB 0.00(0)  discrim +1.00  desolv +0.81
+      pass 1: F123->Y  obj -0.95  HB 0.00(0)  discrim +0.35
+      pass 1: K125->W  obj -5.07  HB 0.00(0)  discrim +1.00
+      pass 1: S136->Q  obj -0.46  HB 0.00(0)  discrim +1.00
+      pass 1: H165->F  obj -0.45  HB 0.00(0)  discrim +0.23
+      pass 1: V167->W  obj -4.82  HB 0.00(0)  discrim +1.00
+      pass 2: R36->A  obj -0.40  HB 0.00(0)  discrim +0.15
+      pass 2: A40->R  obj -2.63  HB 0.58(1)  discrim +1.00  desolv +0.52
+      pass 2: R43->W  obj -1.08  HB 0.00(0)  discrim +0.26
+      pass 2: T52->R  obj -4.25  HB 0.60(1)  discrim +0.00  desolv +0.70
+      pass 2: M81->R  obj -1.57  HB 0.00(0)  discrim +1.00  desolv +0.80
+      pass 2: F123->Y  obj -0.96  HB 0.00(0)  discrim +0.35
+      pass 2: K125->W  obj -5.07  HB 0.00(0)  discrim +1.00
+      pass 2: H165->F  obj -0.46  HB 0.00(0)  discrim +0.23
+
+10 candidate mutations proposed: V167W, K125W, T52R, A40R, M81R, R43W, R36A, F123Y, H165F, S136Q
+
+anchors forced in: Q33Q (directional HB 1.00)
+
+validating each candidate by blind re-docking ...
+      (objective = affinity(6PPD-Q) + w x selectivity, lower better)
+      wild type                6PPD-Q  -6.93  6PPD  -6.34  sel -0.59  objective  -7.81
+      +anchors Q33Q            6PPD-Q  -6.93  6PPD  -5.83  sel -1.11  objective  -8.59
+      +V167W                   6PPD-Q  -6.52  6PPD  -6.11  sel -0.41  objective  -7.13
+        -> rejected (V167W); proxy gain did not survive re-docking
+      +K125W                   6PPD-Q  -6.58  6PPD  -6.15  sel -0.43  objective  -7.23
+        -> rejected (K125W); proxy gain did not survive re-docking
+      +T52R                    6PPD-Q  -7.11  6PPD  -5.99  sel -1.11  objective  -8.78
+        -> accepted (T52R)
+      +A40R                    6PPD-Q  -7.76  6PPD  -6.31  sel -1.45  objective  -9.95
+        -> accepted (A40R)
+      +M81R                    6PPD-Q  -7.67  6PPD  -6.43  sel -1.24  objective  -9.53
+        -> rejected (M81R); proxy gain did not survive re-docking
+      +R43W                    6PPD-Q  -7.81  6PPD  -6.35  sel -1.45  objective  -9.99
+        -> rejected (R43W); proxy gain did not survive re-docking
+      +R36A                    6PPD-Q  -7.35  6PPD  -6.03  sel -1.31  objective  -9.32
+        -> rejected (R36A); proxy gain did not survive re-docking
+      +F123Y                   6PPD-Q  -7.42  6PPD  -6.39  sel -1.04  objective  -8.98
+        -> rejected (F123Y); proxy gain did not survive re-docking
+      +H165F                   6PPD-Q  -7.77  6PPD  -6.35  sel -1.42  objective  -9.89
+        -> rejected (H165F); proxy gain did not survive re-docking
+      +S136Q                   6PPD-Q  -6.93  6PPD  -6.66  sel -0.27  objective  -7.32
+        -> rejected (S136Q); proxy gain did not survive re-docking
+
+accepted 3 of 10 candidates: Q33Q, T52R, A40R
+
+re-docking both ligands into the designed pocket (blind) ...
+
+intended binding mode: top re-docked pose is 8.31 A from it (best of top 5: 0.41 A)
+
+======================================================================
+                         6PPD-Q     6PPD  selectivity
+wild type 4IAW            -7.10    -6.10        -1.01
+designed                  -7.80    -6.86        -0.94
+
+H-bonds to quinone carbonyls: WT 1 -> designed 4 ['ARG40:NH2', 'GLN33:NE2', 'SER134:OG', 'SER136:OG']
+mutations: Q33Q, T52R, A40R
+sequence differences: 2
+
+wrote /Users/alec/Documents/6PPD-Quinone-Build/results/design/design_report_4iaw.json

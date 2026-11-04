@@ -27,6 +27,7 @@ import dataclasses
 import numpy as np
 from scipy.spatial import cKDTree
 
+from . import hbond as hbond_mod
 from . import scoring
 from .pdbtools import THREE_TO_ONE, AtomArray
 from .rotamers import BACKBONE, DESIGN_ALPHABET, RotamerLibrary, to_global
@@ -57,6 +58,12 @@ CHARGED_TIPS = {
 # clash that a flexible ligand would simply avoid by re-posing. Observed in
 # practice as A43W earning +30 kcal/mol while wrecking the real pocket.
 DISCRIMINATION_CAP = 1.0
+
+# Cost per natural-log unit of rotamer rarity. Short MD showed the designed
+# A40R and V167W side chains - both rare rotamers - drifting out of their
+# modelled positions within 0.5 ns, so commonly observed rotamers are
+# preferred on the grounds that they are more likely to stay put.
+ROTAMER_PRIOR_WEIGHT = 0.25
 
 CHARGE_BURIAL_PENALTY = 2.5     # kcal/mol for a fully buried unpaired charge
 BURIAL_SATURATION = 45          # neighbour atoms within 6 A counted as buried
@@ -96,6 +103,9 @@ class Option:
     hbonds_to_quinone: int     # donors only, to a quinone carbonyl O
     e_counter: float = 0.0     # interaction with 6PPD (the parent)
     charge_penalty: float = 0.0
+    hb_score: float = 0.0      # directional H-bond score to the carbonyls
+    hb_strong: int = 0         # contacts scoring >= 0.5
+    rotamer_penalty: float = 0.0  # log-odds prior from the rotamer library
 
     @property
     def total(self) -> float:
@@ -151,6 +161,9 @@ class Mutation:
             "wt_total": round(self.wt_total, 2),
             "hbonds_to_quinone_O": self.option.hbonds_to_quinone,
             "wt_hbonds_to_quinone_O": self.wt_hbonds,
+            "directional_hbond_score": round(self.option.hb_score, 2),
+            "directional_hbonds_strong": self.option.hb_strong,
+            "rotamer_penalty": round(self.option.rotamer_penalty, 2),
             "e_6PPD_counter": round(self.option.e_counter, 2),
             "discrimination_vs_6PPD": round(self.option.discrimination, 2),
             "charge_desolvation_penalty": round(self.option.charge_penalty, 2),
@@ -287,6 +300,27 @@ def charge_burial_penalty(
     return CHARGE_BURIAL_PENALTY * burial * (0.25 if paired else 1.0)
 
 
+def directional_hbonds(side: AtomArray, quinone_o: np.ndarray,
+                       backbone: dict[str, np.ndarray] | None = None):
+    """Directional H-bond score from a side chain to the quinone carbonyls.
+
+    Replaces the distance-only count. Hydrogens are placed explicitly and
+    rotatable donors are oriented towards the acceptors, so the score
+    responds to angle - which the Vina H-bond term cannot.
+
+    ``backbone`` supplies N/CA/C. Serine and threonine hydroxyl hydrogens are
+    positioned relative to CA, which is not a side-chain atom, so without it
+    those donors silently score zero.
+    """
+    resname = str(side.res_names[0])
+    coords = {str(side.atom_names[i]): side.coords[i]
+              for i in range(len(side))}
+    if backbone:
+        for name, xyz in backbone.items():
+            coords.setdefault(name, xyz)
+    return hbond_mod.side_chain_hbonds(resname, coords, quinone_o)
+
+
 def score_option(
     side: AtomArray,
     lig: TypedAtoms,
@@ -294,11 +328,14 @@ def score_option(
     quinone_o: np.ndarray,
     counter: TypedAtoms | None = None,
     env_meta: tuple[np.ndarray, np.ndarray] | None = None,
-) -> tuple[float, float, int, float, float]:
+    backbone: dict[str, np.ndarray] | None = None,
+) -> tuple[float, float, int, float, float, float, int]:
     typed = scoring.type_protein(side)
     e_lig = float(scoring.score_pair_lists(typed, lig))
     e_env = float(scoring.score_pair_lists(typed, env))
-    nhb = _count_hbonds(typed, quinone_o)
+    nhb = _count_hbonds(typed, quinone_o)          # kept for comparison only
+    hb_score, hb_strong, _ = directional_hbonds(side, quinone_o,
+                                                backbone=backbone)
     e_counter = (
         float(scoring.score_pair_lists(typed, counter)) if counter is not None
         else 0.0
@@ -306,7 +343,7 @@ def score_option(
     penalty = 0.0
     if env_meta is not None:
         penalty = charge_burial_penalty(side, env.coords, env_meta[0], env_meta[1])
-    return e_lig, e_env, nhb, e_counter, penalty
+    return e_lig, e_env, nhb, e_counter, penalty, hb_score, hb_strong
 
 
 def enumerate_options(
@@ -329,16 +366,26 @@ def enumerate_options(
             continue
         names = lib.atom_names[resname]
         rots = lib.rotamers[resname]
+        pops = lib.populations[resname]
         if max_rotamers:
             rots = rots[:max_rotamers]
+        p_max = float(pops.max()) if len(pops) else 1.0
         for ri, local in enumerate(rots):
             coords = to_global(local, pos.n, pos.ca, pos.c)
             arr = _as_atom_array(resname, names, coords, pos.chain, pos.resseq)
-            e_lig, e_env, nhb, e_cnt, pen = score_option(
-                arr, lig, env, quinone_o, counter=counter, env_meta=env_meta
+            e_lig, e_env, nhb, e_cnt, pen, hb, hbs = score_option(
+                arr, lig, env, quinone_o, counter=counter, env_meta=env_meta,
+                backbone={"N": pos.n, "CA": pos.ca, "C": pos.c},
             )
+            # Rare rotamers are the ones MD showed drifting, so charge them a
+            # log-odds penalty against the most common rotamer of that type.
+            p = float(pops[ri]) if ri < len(pops) else 1.0
+            rot_pen = ROTAMER_PRIOR_WEIGHT * float(
+                np.log(max(p_max, 1.0) / max(p, 1.0)))
             opt = Option(resname, ri, coords, e_lig, e_env, nhb,
-                         e_counter=e_cnt, charge_penalty=pen)
+                         e_counter=e_cnt, charge_penalty=pen,
+                         hb_score=hb, hb_strong=hbs,
+                         rotamer_penalty=rot_pen)
             cur = best.get(resname)
             if cur is None or key(opt) < key(cur):
                 best[resname] = opt
@@ -432,29 +479,41 @@ def design_pocket(
             def objective(o: Option) -> float:
                 """Selection objective.
 
-                Physical score, minus a reward per hydrogen bond donated to
-                a quinone carbonyl, minus a reward for discriminating against
-                the parent compound. Both rewards exist because selectivity,
-                not raw affinity, is what makes this binder useful; they are
-                kept out of ``Option.total`` so the reported Vina score is
-                never contaminated by them.
+                Physical score, minus a reward for **directional** hydrogen
+                bonds to the quinone carbonyls, minus a reward for
+                discriminating against the parent compound, plus a prior
+                against rare rotamers.
+
+                The hydrogen-bond term is the geometric score from
+                :mod:`ppdq.hbond`, not the old distance-only count. Vina's
+                own H-bond term has no angular dependence, so without this
+                the objective is blind to whether a donor actually points at
+                the carbonyl - which is how the first design round produced
+                contacts at 48 and 94 degrees.
+
+                The rewards are kept out of ``Option.total`` so the reported
+                Vina score is never contaminated by them.
                 """
                 return (
                     o.total
-                    - hbond_bonus * o.hbonds_to_quinone
+                    + o.rotamer_penalty
+                    - hbond_bonus * o.hb_score
                     - selectivity_weight * o.discrimination
                 )
 
             # Wild-type reference, using the crystallographic side chain.
             if len(pos.side_idx):
                 wt_arr = atoms.subset(np.isin(np.arange(len(atoms)), pos.side_idx))
-                wt_lig, wt_env, wt_hb, wt_cnt, wt_pen = score_option(
+                (wt_lig, wt_env, wt_hb, wt_cnt, wt_pen,
+                 wt_hbs, wt_strong) = score_option(
                     wt_arr, lig, env, quinone_o, counter=counter,
                     env_meta=env_meta,
+                    backbone={"N": pos.n, "CA": pos.ca, "C": pos.c},
                 )
                 wt_opt = Option(pos.wt, -1, atoms.coords[pos.side_idx],
                                 wt_lig, wt_env, wt_hb,
-                                e_counter=wt_cnt, charge_penalty=wt_pen)
+                                e_counter=wt_cnt, charge_penalty=wt_pen,
+                                hb_score=wt_hbs, hb_strong=wt_strong)
             else:
                 wt_opt = Option(pos.wt, -1, np.zeros((0, 3)), 0.0, 0.0, 0)
             wt_total, wt_hb = wt_opt.total, wt_opt.hbonds_to_quinone
@@ -486,11 +545,14 @@ def design_pocket(
                     "hbonds": best.hbonds_to_quinone,
                     "discrimination": round(best.discrimination, 2),
                     "charge_penalty": round(best.charge_penalty, 2),
+                    "hbond_score": round(best.hb_score, 2),
+                    "hbond_strong": best.hb_strong,
+                    "rotamer_penalty": round(best.rotamer_penalty, 2),
                 })
                 if verbose:
                     print(f"      pass {it + 1}: {pos.label}->"
                           f"{THREE_TO_ONE[best_res]}  obj {gain:+.2f}  "
-                          f"H-bonds {best.hbonds_to_quinone}  "
+                          f"HB {best.hb_score:.2f}({best.hb_strong})  "
                           f"discrim {best.discrimination:+.2f}"
                           + (f"  desolv +{best.charge_penalty:.2f}"
                              if best.charge_penalty else ""))
@@ -500,7 +562,8 @@ def design_pocket(
     muts = sorted(
         accepted.values(),
         key=lambda m: (m.delta
-                       - hbond_bonus * m.option.hbonds_to_quinone
+                       + m.option.rotamer_penalty
+                       - hbond_bonus * m.option.hb_score
                        - selectivity_weight * m.option.discrimination),
     )
     return muts[:max_mutations], trace
@@ -595,3 +658,88 @@ def write_pdb(atoms: AtomArray, path, title: str = "") -> None:
     lines.append("END")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(lines) + "\n")
+
+
+# --------------------------------------------------------------------------
+# Can a carbonyl even be reached?
+# --------------------------------------------------------------------------
+
+DONOR_TYPES = ("ASN", "GLN", "SER", "THR", "TYR", "TRP", "HIS", "ARG", "LYS")
+CLASH_CUTOFF = 2.6      # A, heavy-atom; below this a rotamer is unplaceable
+
+
+def addressable_hbonds(
+    atoms: AtomArray,
+    quinone_o: np.ndarray,
+    lib: RotamerLibrary,
+    positions: list[Position] | None = None,
+    lig_coords: np.ndarray | None = None,
+    donor_types: tuple[str, ...] = DONOR_TYPES,
+    max_rotamers: int = 15,
+    clash_cutoff: float = CLASH_CUTOFF,
+) -> list[dict]:
+    """Best directional hydrogen bond reachable for each quinone carbonyl.
+
+    Scans every pocket position over every hydrogen-bond-donating residue
+    type and rotamer, keeping only placements that do not clash with the
+    fixed protein or with the ligand itself. This answers a question the
+    design loop cannot: whether the ligand's binding mode presents its
+    carbonyls to anywhere a designed donor could actually reach.
+
+    A carbonyl with no reachable donor is not a sampling failure - it is a
+    property of that binding mode, and no amount of redesign at these
+    positions will recognise it.
+    """
+    if positions is None:
+        positions = find_positions(atoms, lig_coords
+                                   if lig_coords is not None else quinone_o)
+    out: list[dict] = []
+
+    for ai, acc in enumerate(quinone_o):
+        best = {"carbonyl": ai + 1, "best_score": 0.0, "position": None,
+                "residue": None, "rotamer": None, "h_distance_A": None,
+                "n_placements_tried": 0, "n_clash_free": 0}
+        for pos in positions:
+            if pos.wt in PROTECTED_WT:
+                continue
+            # The clash environment must exclude this position's ENTIRE
+            # residue. Excluding only the side chain leaves its own backbone
+            # in, and a grafted CB sits 1.53 A from its own CA - which reads
+            # as a clash for every placement, rejecting all of them.
+            own = ((atoms.res_seqs == pos.resseq)
+                   & (atoms.chain_ids == pos.chain))
+            env_coords = atoms.coords[~own]
+            env_tree = cKDTree(env_coords)
+            lig_tree = (cKDTree(lig_coords) if lig_coords is not None
+                        and len(lig_coords) else None)
+
+            for resname in donor_types:
+                if resname not in lib.rotamers:
+                    continue
+                names = lib.atom_names[resname]
+                for ri, local in enumerate(lib.rotamers[resname][:max_rotamers]):
+                    coords = to_global(local, pos.n, pos.ca, pos.c)
+                    best["n_placements_tried"] += 1
+                    if env_tree.query(coords)[0].min() < clash_cutoff:
+                        continue
+                    if lig_tree is not None and \
+                            lig_tree.query(coords)[0].min() < clash_cutoff:
+                        continue
+                    best["n_clash_free"] += 1
+                    cmap = {n: coords[k] for k, n in enumerate(names)}
+                    cmap.setdefault("N", pos.n)
+                    cmap.setdefault("CA", pos.ca)
+                    cmap.setdefault("C", pos.c)
+                    score, _, contacts = hbond_mod.side_chain_hbonds(
+                        resname, cmap, acc[None, :])
+                    if score > best["best_score"]:
+                        best.update({
+                            "best_score": round(float(score), 3),
+                            "position": pos.label,
+                            "residue": resname,
+                            "rotamer": ri,
+                            "h_distance_A": (contacts[0]["h_distance_A"]
+                                             if contacts else None),
+                        })
+        out.append(best)
+    return out

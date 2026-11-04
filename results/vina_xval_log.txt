@@ -22,15 +22,20 @@ A. scoring-function agreement: in-repo engine vs official Vina
   4IAW  wt        pose 3: in-repo  -6.847   Vina  -6.839   diff -0.008
   4IAW  wt        pose 4: in-repo  -6.264   Vina  -6.265   diff +0.001
   4IAW  wt        pose 5: in-repo  -6.298   Vina  -6.292   diff -0.006
-  4IAW  designed  pose 1: in-repo  -7.842   Vina  -7.843   diff +0.001
-  4IAW  designed  pose 2: in-repo  -7.756   Vina  -7.757   diff +0.001
-  4IAW  designed  pose 3: in-repo  -6.752   Vina  -6.748   diff -0.004
-  4IAW  designed  pose 4: in-repo  -6.924   Vina  -6.923   diff -0.001
-  4IAW  designed  pose 5: in-repo  -6.652   Vina  -6.651   diff -0.001
+  4IAW  wt        pose 6: in-repo  -6.363   Vina  -6.360   diff -0.003
+  4IAW  wt        pose 7: in-repo  -5.750   Vina  -5.743   diff -0.007
+  4IAW  wt        pose 8: in-repo  -6.006   Vina  -6.002   diff -0.004
+  4IAW  wt        pose 9: in-repo  -5.952   Vina  -5.951   diff -0.001
+  4IAW  wt        pose 10: in-repo  -5.999   Vina  -5.998   diff -0.001
+  4IAW  designed  pose 1: in-repo  -7.797   Vina  -7.791   diff -0.006
+  4IAW  designed  pose 2: in-repo  -7.640   Vina  -7.636   diff -0.004
+  4IAW  designed  pose 3: in-repo  -7.411   Vina  -7.413   diff +0.002
+  4IAW  designed  pose 4: in-repo  -6.995   Vina  -6.994   diff -0.001
+  4IAW  designed  pose 5: in-repo  -7.227   Vina  -7.224   diff -0.003
 
-  n = 20 poses
-  mean signed difference   -0.002 kcal/mol
-  mean absolute difference  0.003 kcal/mol
+  n = 25 poses
+  mean signed difference   -0.003 kcal/mol
+  mean absolute difference  0.004 kcal/mol
   max absolute difference   0.010 kcal/mol
   Pearson r                 1.0000
 
@@ -44,13 +49,13 @@ B. independent re-docking by official Vina (exhaustiveness 32, 3 seeds)
   -> 1RBP: delta affinity -0.05, delta selectivity -0.06
   4IAW  wild_type  6PPDQ :   -7.41    -7.37    -7.34   best   -7.41
   4IAW  wild_type  6PPD  :   -6.94    -6.70    -6.68   best   -6.94
-  4IAW  designed   6PPDQ :   -8.25    -8.22    -8.29   best   -8.29
-  4IAW  designed   6PPD  :   -7.40    -7.42    -7.42   best   -7.42
-  -> 4IAW: delta affinity -0.87, delta selectivity -0.39
+  4IAW  designed   6PPDQ :   -8.23    -8.22    -8.24   best   -8.24
+  4IAW  designed   6PPD  :   -7.29    -7.34    -7.31   best   -7.34
+  -> 4IAW: delta affinity -0.83, delta selectivity -0.43
 
 ------------------------------------------------------------------------
 scaffold     6PPD-Q wt  6PPD-Q des   d(aff)   sel wt  sel des   d(sel)
 1RBP             -9.73       -9.78    -0.05    -0.76    -0.82    -0.06
-4IAW             -7.41       -8.29    -0.87    -0.47    -0.86    -0.39
+4IAW             -7.41       -8.24    -0.83    -0.47    -0.90    -0.43
 
 wrote /Users/alec/Documents/6PPD-Quinone-Build/results/vina_crosscheck.json

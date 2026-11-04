@@ -403,12 +403,66 @@ def section_md(md) -> list[str]:
         out += [f"**{run['label']}**: held their modelled rotamer - "
                 f"{', '.join(stable) if stable else 'none'}; "
                 f"moved - {', '.join(mobile) if mobile else 'none'}.", ""]
-    out += ["Side chains that do not stay where the design placed them cannot "
-            "be relied on to make the contacts the design was credited for. "
-            "Combined with the hydrogen-bond audit above, the structural "
-            "premise of these designs is weaker than the docking scores "
-            "suggest, and the pocket-volume and CA-RMSD numbers show the fold "
-            "itself is not the problem.", ""]
+    out += ["The fold is not the problem: CA RMSD and pocket volume track the "
+            "wild type, so these are not destabilised proteins. What moves is "
+            "the long designed side chains.", "",
+            "This bears on *persistence* rather than *existence*. The audit "
+            "above verifies the designed hydrogen bond at near-ideal geometry, "
+            "so the interaction is real and reachable - but an arginine "
+            "sampling chi1 over tens of degrees will form it transiently and "
+            "pay configurational entropy to hold it, so the gain measured on "
+            "a single static pose is an upper bound. Pinning the guanidinium "
+            "with a neighbouring acidic residue, or moving to the shorter "
+            "asparagine route found in an alternative pose, is the obvious "
+            "way to buy persistence - at some cost in affinity.", ""]
+    return out
+
+
+def section_addressability(ad) -> list[str]:
+    if not ad or not ad.get("scaffolds"):
+        return []
+    st = ad["settings"]
+    out = ["## Can a carbonyl even be reached?", "",
+           "With a directional hydrogen-bond term in the objective, the first "
+           "redesign round produced almost nothing: hardly any position could "
+           "donate a geometrically valid bond to a carbonyl in the "
+           "best-scoring pose. That has two possible meanings - the carbonyls "
+           "are unreachable *in that pose*, or unreachable in every "
+           "accessible pose - with opposite consequences.", "",
+           f"So every pose within {st['energy_window']} kcal/mol of the best "
+           f"was scanned over all pocket positions x "
+           f"{len(st['donor_types'])} donating residue types x "
+           f"{st['max_rotamers']} rotamers, clash-filtered against protein "
+           f"and ligand.", "",
+           "| scaffold | best affinity | poses | carbonyls addressable "
+           "| H-bond potential |", "|---|---|---|---|---|"]
+    for e in ad["scaffolds"]:
+        out.append(f"| {e['scaffold']} | {fmt(e['best_affinity'])} "
+                   f"| {len(e['poses'])} | **{e['max_addressable']}/2** "
+                   f"| {fmt(e['total_hbond_potential'])} |")
+    out += [""]
+    for e in ad["scaffolds"]:
+        best = next((p for p in e["poses"]
+                     if p["pose"] == e["recommended_pose"]), None)
+        if not best:
+            continue
+        routes = ", ".join(
+            f"O{c['carbonyl']} via {c['position']}->{c['residue']} "
+            f"({c['best_score']:.2f})"
+            for c in best["carbonyls"] if c["best_score"] >= 0.5)
+        drop = best["affinity"] - e["best_affinity"]
+        out += [f"**{e['scaffold']}**: pose {best['pose']} "
+                f"({fmt(best['affinity'])}, only {drop:+.2f} off the optimum) "
+                f"-> {routes or 'nothing reachable'}.", ""]
+    out += ["This is why the design pose matters more than the design "
+            "positions. A binding mode a couple of tenths of a kcal/mol below "
+            "the optimum that presents both carbonyls is worth far more than "
+            "the optimum that presents neither, because an unreachable "
+            "carbonyl cannot be recognised at any cost. Stage 4 therefore "
+            "takes `--design-pose addressable`, and `--anchor-hbonds` forces "
+            "the reaching mutations in as a constraint rather than letting a "
+            "weighted reward trade them away against packing terms worth "
+            "several kcal/mol.", ""]
     return out
 
 
@@ -668,6 +722,8 @@ def main() -> None:
     lines += section_validation(val)
     lines += section_screen(scr)
     lines += section_vina(load(r / "results" / "vina_crosscheck.json"))
+    lines += section_addressability(
+        load(r / "results" / "pose_addressability.json"))
     lines += section_hbond_geometry(load(r / "results" / "hbond_geometry.json"))
     lines += section_stereo(load(r / "results" / "stereochemistry.json"))
     lines += section_md(load(r / "results" / "md_stability.json"))

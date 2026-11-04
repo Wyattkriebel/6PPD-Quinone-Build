@@ -8,9 +8,9 @@
     3
   ],
   "scoring_agreement": {
-    "n_poses": 20,
-    "mean_signed_difference": -0.002,
-    "mean_absolute_difference": 0.003,
+    "n_poses": 25,
+    "mean_signed_difference": -0.003,
+    "mean_absolute_difference": 0.004,
     "max_absolute_difference": 0.01,
     "pearson_r": 1.0,
     "poses": [
@@ -135,44 +135,84 @@
         "difference": -0.006
       },
       {
+        "structure": "4IAW wt",
+        "pose": 6,
+        "in_repo": -6.363,
+        "vina": -6.36,
+        "vina_intermolecular": -8.59,
+        "difference": -0.003
+      },
+      {
+        "structure": "4IAW wt",
+        "pose": 7,
+        "in_repo": -5.75,
+        "vina": -5.743,
+        "vina_intermolecular": -7.757,
+        "difference": -0.007
+      },
+      {
+        "structure": "4IAW wt",
+        "pose": 8,
+        "in_repo": -6.006,
+        "vina": -6.002,
+        "vina_intermolecular": -8.107,
+        "difference": -0.004
+      },
+      {
+        "structure": "4IAW wt",
+        "pose": 9,
+        "in_repo": -5.952,
+        "vina": -5.951,
+        "vina_intermolecular": -8.038,
+        "difference": -0.001
+      },
+      {
+        "structure": "4IAW wt",
+        "pose": 10,
+        "in_repo": -5.999,
+        "vina": -5.998,
+        "vina_intermolecular": -8.102,
+        "difference": -0.001
+      },
+      {
         "structure": "4IAW designed",
         "pose": 1,
-        "in_repo": -7.842,
-        "vina": -7.843,
-        "vina_intermolecular": -10.594,
-        "difference": 0.001
+        "in_repo": -7.797,
+        "vina": -7.791,
+        "vina_intermolecular": -10.524,
+        "difference": -0.006
       },
       {
         "structure": "4IAW designed",
         "pose": 2,
-        "in_repo": -7.756,
-        "vina": -7.757,
-        "vina_intermolecular": -10.477,
-        "difference": 0.001
-      },
-      {
-        "structure": "4IAW designed",
-        "pose": 3,
-        "in_repo": -6.752,
-        "vina": -6.748,
-        "vina_intermolecular": -9.115,
+        "in_repo": -7.64,
+        "vina": -7.636,
+        "vina_intermolecular": -10.314,
         "difference": -0.004
       },
       {
         "structure": "4IAW designed",
+        "pose": 3,
+        "in_repo": -7.411,
+        "vina": -7.413,
+        "vina_intermolecular": -10.013,
+        "difference": 0.002
+      },
+      {
+        "structure": "4IAW designed",
         "pose": 4,
-        "in_repo": -6.924,
-        "vina": -6.923,
-        "vina_intermolecular": -9.352,
+        "in_repo": -6.995,
+        "vina": -6.994,
+        "vina_intermolecular": -9.448,
         "difference": -0.001
       },
       {
         "structure": "4IAW designed",
         "pose": 5,
-        "in_repo": -6.652,
-        "vina": -6.651,
-        "vina_intermolecular": -8.984,
-        "difference": -0.001
+        "in_repo": -7.227,
+        "vina": -7.224,
+        "vina_intermolecular": -9.758,
+        "difference": -0.003
       }
     ]
   },
@@ -215,17 +255,17 @@
         ]
       },
       "designed": {
-        "6PPDQ_best": -8.29,
-        "6PPD_best": -7.42,
-        "selectivity": -0.86,
+        "6PPDQ_best": -8.24,
+        "6PPD_best": -7.34,
+        "selectivity": -0.9,
         "6PPDQ_all": [
-          -8.25,
+          -8.23,
           -8.22,
-          -8.29
+          -8.24
         ]
       },
-      "delta_affinity": -0.87,
-      "delta_selectivity": -0.39
+      "delta_affinity": -0.83,
+      "delta_selectivity": -0.43
     }
   ]
 }
