@@ -147,6 +147,35 @@ This is a negative result about the designs' stated mechanism. The hydrogen bond
 
 **1RBP wild type, 1RBP designed** discriminate between the enantiomers by more than 1 kcal/mol - larger than any design effect measured in this project. On racemic material only about half the dissolved ligand is the preferred enantiomer, which shifts an apparent dissociation constant by roughly a factor of 2 (~0.4 kcal/mol). Any measured Kd must therefore state whether it refers to the racemate or a resolved enantiomer.
 
+## Molecular dynamics: do the designed side chains stay put?
+
+0.5 ns x 2 replicas per structure, amber14-all + implicit/gbn2, 310 K. **Scope: apo protein only; ligand not parameterised.** Parameterising 6PPD-quinone needs GAFF (AmberTools) or SMIRNOFF (openff-toolkit), neither installable from PyPI, so this cannot test the complex - only whether the side chain that would make a contact stays where the rigid-backbone design put it.
+
+RMSD is measured after Kabsch superposition on CA; chi1 is an internal coordinate and needs no alignment. A stable chi1 with a large side-chain RMSD means the rotamer base is held while the distal atoms swing.
+
+| structure | replica | CA RMSD (Å) | residue | side-chain RMSD (Å) | chi1 (deg) |
+|---|---|---|---|---|---|
+| 4IAW designed | 1 | 2.10 | 40 | 2.69 (max 5.98) | 62 ± 46 |
+|  |  |  | 106 | 1.12 (max 2.32) | -130 ± 103 |
+|  |  |  | 123 | 1.20 (max 2.04) | -59 ± 10 |
+|  |  |  | 167 | 3.72 (max 5.09) | -44 ± 11 |
+| 4IAW designed | 2 | 2.86 | 40 | 4.31 (max 8.86) | 40 ± 70 |
+|  |  |  | 106 | 0.99 (max 2.00) | -145 ± 82 |
+|  |  |  | 123 | 1.11 (max 1.89) | -60 ± 9 |
+|  |  |  | 167 | 4.04 (max 5.40) | -11 ± 50 |
+| 4IAW wild type | 1 | 2.83 | 40 | 1.64 (max 3.27) | - |
+|  |  |  | 106 | 1.67 (max 2.96) | -136 ± 98 |
+|  |  |  | 123 | 1.89 (max 2.63) | -58 ± 11 |
+|  |  |  | 167 | 1.94 (max 2.91) | 24 ± 155 |
+| 4IAW wild type | 2 | 2.32 | 40 | 2.41 (max 5.69) | - |
+|  |  |  | 106 | 1.05 (max 2.30) | -158 ± 49 |
+|  |  |  | 123 | 0.76 (max 1.42) | -59 ± 10 |
+|  |  |  | 167 | 1.83 (max 2.60) | 3 ± 86 |
+
+**4IAW designed**: held their modelled rotamer - 123; moved - 40, 106, 167.
+
+Side chains that do not stay where the design placed them cannot be relied on to make the contacts the design was credited for. Combined with the hydrogen-bond audit above, the structural premise of these designs is weaker than the docking scores suggest, and the pocket-volume and CA-RMSD numbers show the fold itself is not the problem.
+
 ## Matched evaluation (authoritative)
 
 Stage 4's internal numbers come from many runs made during a search, under settings that varied between runs. This section is the head-to-head measurement: both ligands docked into both structures with identical conformer ensembles, identical settings and identical seeds.

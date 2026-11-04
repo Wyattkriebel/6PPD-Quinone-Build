@@ -1,7 +1,26 @@
 
 === 4IAW designed: 0.5 ns x 2 replicas, tracking residues [167, 40, 123, 106] ===
-    replica 1: CA RMSD mean 5.34 A (final 9.33), pocket 530.7 A^3
-        residue 167: side-chain RMSD mean 5.44 / max 7.36 A, chi1 -43.4 +/- 9.5 deg
-        residue 40: side-chain RMSD mean 5.74 / max 9.13 A, chi1 63.7 +/- 9.7 deg
-        residue 123: side-chain RMSD mean 1.47 / max 2.67 A, chi1 -60.0 +/- 10.7 deg
-        residue 106: side-chain RMSD mean 2.34 / max 4.38 A, chi1 -127.8 +/- 107.0 deg
+    replica 1: CA RMSD mean 2.10 A (final 3.58), pocket 559.3 A^3
+        residue 167: side-chain RMSD mean 3.72 / max 5.09 A, chi1 -43.8 +/- 11.1 deg
+        residue 40: side-chain RMSD mean 2.69 / max 5.98 A, chi1 62.5 +/- 46.2 deg
+        residue 123: side-chain RMSD mean 1.20 / max 2.04 A, chi1 -59.0 +/- 10.2 deg
+        residue 106: side-chain RMSD mean 1.12 / max 2.32 A, chi1 -130.4 +/- 102.8 deg
+    replica 2: CA RMSD mean 2.86 A (final 3.38), pocket 540.4 A^3
+        residue 167: side-chain RMSD mean 4.04 / max 5.40 A, chi1 -10.9 +/- 49.7 deg
+        residue 40: side-chain RMSD mean 4.31 / max 8.86 A, chi1 40.3 +/- 70.1 deg
+        residue 123: side-chain RMSD mean 1.11 / max 1.89 A, chi1 -59.5 +/- 9.0 deg
+        residue 106: side-chain RMSD mean 0.99 / max 2.00 A, chi1 -144.6 +/- 81.6 deg
+
+=== 4IAW wild type: 0.5 ns x 2 replicas, tracking residues [167, 40, 123, 106] ===
+    replica 1: CA RMSD mean 2.83 A (final 2.53), pocket 607.3 A^3
+        residue 167: side-chain RMSD mean 1.94 / max 2.91 A, chi1 24.1 +/- 154.9 deg
+        residue 40: side-chain RMSD mean 1.64 / max 3.27 A, chi1 None +/- None deg
+        residue 123: side-chain RMSD mean 1.89 / max 2.63 A, chi1 -58.1 +/- 10.6 deg
+        residue 106: side-chain RMSD mean 1.67 / max 2.96 A, chi1 -135.5 +/- 98.1 deg
+    replica 2: CA RMSD mean 2.32 A (final 1.91), pocket 680.5 A^3
+        residue 167: side-chain RMSD mean 1.83 / max 2.60 A, chi1 2.7 +/- 86.5 deg
+        residue 40: side-chain RMSD mean 2.41 / max 5.69 A, chi1 None +/- None deg
+        residue 123: side-chain RMSD mean 0.76 / max 1.42 A, chi1 -59.3 +/- 10.2 deg
+        residue 106: side-chain RMSD mean 1.05 / max 2.30 A, chi1 -158.5 +/- 48.8 deg
+
+wrote /Users/alec/Documents/6PPD-Quinone-Build/results/md_stability.json

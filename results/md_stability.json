@@ -1,0 +1,198 @@
+{
+  "settings": {
+    "ns_per_replica": 0.5,
+    "replicas": 2,
+    "force_field": "amber14-all + implicit/gbn2",
+    "temperature_K": 310,
+    "platform": "OpenCL",
+    "scope": "apo protein only; ligand not parameterised"
+  },
+  "runs": [
+    {
+      "label": "4IAW designed",
+      "structure": "/Users/alec/Documents/6PPD-Quinone-Build/results/design/4IAW_designed.pdb",
+      "ns_per_replica": 0.5,
+      "replicas": [
+        {
+          "replica": 1,
+          "ca_rmsd_mean": 2.1,
+          "ca_rmsd_final": 3.58,
+          "ca_rmsd_max": 3.58,
+          "sidechains": {
+            "167": {
+              "sidechain_rmsd_mean": 3.72,
+              "sidechain_rmsd_max": 5.09,
+              "sidechain_rmsd_final": 3.99,
+              "chi1_mean": -43.8,
+              "chi1_sd": 11.1
+            },
+            "40": {
+              "sidechain_rmsd_mean": 2.69,
+              "sidechain_rmsd_max": 5.98,
+              "sidechain_rmsd_final": 2.63,
+              "chi1_mean": 62.5,
+              "chi1_sd": 46.2
+            },
+            "123": {
+              "sidechain_rmsd_mean": 1.2,
+              "sidechain_rmsd_max": 2.04,
+              "sidechain_rmsd_final": 0.53,
+              "chi1_mean": -59.0,
+              "chi1_sd": 10.2
+            },
+            "106": {
+              "sidechain_rmsd_mean": 1.12,
+              "sidechain_rmsd_max": 2.32,
+              "sidechain_rmsd_final": 1.94,
+              "chi1_mean": -130.4,
+              "chi1_sd": 102.8
+            }
+          },
+          "pocket_volume_mean": 559.3,
+          "pocket_volume_sd": 87.9,
+          "n_pocket_samples": 9
+        },
+        {
+          "replica": 2,
+          "ca_rmsd_mean": 2.86,
+          "ca_rmsd_final": 3.38,
+          "ca_rmsd_max": 3.92,
+          "sidechains": {
+            "167": {
+              "sidechain_rmsd_mean": 4.04,
+              "sidechain_rmsd_max": 5.4,
+              "sidechain_rmsd_final": 3.84,
+              "chi1_mean": -10.9,
+              "chi1_sd": 49.7
+            },
+            "40": {
+              "sidechain_rmsd_mean": 4.31,
+              "sidechain_rmsd_max": 8.86,
+              "sidechain_rmsd_final": 8.86,
+              "chi1_mean": 40.3,
+              "chi1_sd": 70.1
+            },
+            "123": {
+              "sidechain_rmsd_mean": 1.11,
+              "sidechain_rmsd_max": 1.89,
+              "sidechain_rmsd_final": 1.24,
+              "chi1_mean": -59.5,
+              "chi1_sd": 9.0
+            },
+            "106": {
+              "sidechain_rmsd_mean": 0.99,
+              "sidechain_rmsd_max": 2.0,
+              "sidechain_rmsd_final": 1.27,
+              "chi1_mean": -144.6,
+              "chi1_sd": 81.6
+            }
+          },
+          "pocket_volume_mean": 540.4,
+          "pocket_volume_sd": 92.2,
+          "n_pocket_samples": 9
+        }
+      ],
+      "mutated_positions": [
+        167,
+        40,
+        123,
+        106
+      ],
+      "scaffold": "4IAW",
+      "which": "designed"
+    },
+    {
+      "label": "4IAW wild type",
+      "structure": "/Users/alec/Documents/6PPD-Quinone-Build/data/scaffolds/4IAW_A.pdb",
+      "ns_per_replica": 0.5,
+      "replicas": [
+        {
+          "replica": 1,
+          "ca_rmsd_mean": 2.83,
+          "ca_rmsd_final": 2.53,
+          "ca_rmsd_max": 3.41,
+          "sidechains": {
+            "167": {
+              "sidechain_rmsd_mean": 1.94,
+              "sidechain_rmsd_max": 2.91,
+              "sidechain_rmsd_final": 2.91,
+              "chi1_mean": 24.1,
+              "chi1_sd": 154.9
+            },
+            "40": {
+              "sidechain_rmsd_mean": 1.64,
+              "sidechain_rmsd_max": 3.27,
+              "sidechain_rmsd_final": 0.44,
+              "chi1_mean": null,
+              "chi1_sd": null
+            },
+            "123": {
+              "sidechain_rmsd_mean": 1.89,
+              "sidechain_rmsd_max": 2.63,
+              "sidechain_rmsd_final": 1.97,
+              "chi1_mean": -58.1,
+              "chi1_sd": 10.6
+            },
+            "106": {
+              "sidechain_rmsd_mean": 1.67,
+              "sidechain_rmsd_max": 2.96,
+              "sidechain_rmsd_final": 1.14,
+              "chi1_mean": -135.5,
+              "chi1_sd": 98.1
+            }
+          },
+          "pocket_volume_mean": 607.3,
+          "pocket_volume_sd": 52.8,
+          "n_pocket_samples": 9
+        },
+        {
+          "replica": 2,
+          "ca_rmsd_mean": 2.32,
+          "ca_rmsd_final": 1.91,
+          "ca_rmsd_max": 2.85,
+          "sidechains": {
+            "167": {
+              "sidechain_rmsd_mean": 1.83,
+              "sidechain_rmsd_max": 2.6,
+              "sidechain_rmsd_final": 1.99,
+              "chi1_mean": 2.7,
+              "chi1_sd": 86.5
+            },
+            "40": {
+              "sidechain_rmsd_mean": 2.41,
+              "sidechain_rmsd_max": 5.69,
+              "sidechain_rmsd_final": 3.34,
+              "chi1_mean": null,
+              "chi1_sd": null
+            },
+            "123": {
+              "sidechain_rmsd_mean": 0.76,
+              "sidechain_rmsd_max": 1.42,
+              "sidechain_rmsd_final": 1.0,
+              "chi1_mean": -59.3,
+              "chi1_sd": 10.2
+            },
+            "106": {
+              "sidechain_rmsd_mean": 1.05,
+              "sidechain_rmsd_max": 2.3,
+              "sidechain_rmsd_final": 0.75,
+              "chi1_mean": -158.5,
+              "chi1_sd": 48.8
+            }
+          },
+          "pocket_volume_mean": 680.5,
+          "pocket_volume_sd": 170.7,
+          "n_pocket_samples": 9
+        }
+      ],
+      "mutated_positions": [
+        167,
+        40,
+        123,
+        106
+      ],
+      "scaffold": "4IAW",
+      "which": "wild type"
+    }
+  ]
+}

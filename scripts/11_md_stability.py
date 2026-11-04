@@ -87,6 +87,26 @@ def residue_atom_map(topology):
     return atoms, names
 
 
+def kabsch_fit(mobile: np.ndarray, ref: np.ndarray):
+    """Rotation+translation that best superposes ``mobile`` onto ``ref``.
+
+    Implicit-solvent simulations have no periodic box, so the molecule
+    tumbles freely. RMSD computed without removing that rigid-body motion is
+    dominated by overall rotation and is meaningless - it read 9 A for a
+    protein that had barely changed shape.
+    """
+    mc, rc = mobile.mean(axis=0), ref.mean(axis=0)
+    u, _, vt = np.linalg.svd((mobile - mc).T @ (ref - rc))
+    d = np.sign(np.linalg.det(u @ vt))
+    rot = u @ np.diag([1.0, 1.0, d]) @ vt
+    return rot, mc, rc
+
+
+def superpose(frame: np.ndarray, fit_rows, ref_fit: np.ndarray) -> np.ndarray:
+    rot, mc, rc = kabsch_fit(frame[fit_rows], ref_fit)
+    return (frame - mc) @ rot + rc
+
+
 def dihedral(p0, p1, p2, p3) -> float:
     b0, b1, b2 = p0 - p1, p2 - p1, p3 - p2
     b1 /= np.linalg.norm(b1) + 1e-12
@@ -160,9 +180,12 @@ def run_one(path: Path, positions_of_interest: list[int], ns: float,
 
         ca_rows = [pos_in_frame[i] for i in ca_idx]
         ref_ca = ref[ca_idx]
+        # Superpose on CA before measuring anything, so rigid-body tumbling
+        # does not masquerade as structural change.
+        aligned = np.stack([superpose(f, ca_rows, ref_ca) for f in frames])
         ca_rmsd = [
             float(np.sqrt(((f[ca_rows] - ref_ca) ** 2).sum(axis=1).mean()))
-            for f in frames
+            for f in aligned
         ]
 
         side: dict[str, dict] = {}
@@ -178,7 +201,7 @@ def run_one(path: Path, positions_of_interest: list[int], ns: float,
             ref_sc = ref[[names[n] for n in sc]]
             rmsd = [
                 float(np.sqrt(((f[rows] - ref_sc) ** 2).sum(axis=1).mean()))
-                for f in frames
+                for f in aligned
             ]
             resname = resnames.get(resseq, "")
             third = None

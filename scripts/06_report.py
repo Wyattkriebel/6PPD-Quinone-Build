@@ -346,6 +346,72 @@ def section_hbond_geometry(hb) -> list[str]:
     return out
 
 
+def section_md(md) -> list[str]:
+    if not md or not md.get("runs"):
+        return []
+    st = md["settings"]
+    out = ["## Molecular dynamics: do the designed side chains stay put?", "",
+           f"{st['ns_per_replica']} ns x {st['replicas']} replicas per "
+           f"structure, {st['force_field']}, {st['temperature_K']} K. "
+           f"**Scope: {st['scope']}.** Parameterising 6PPD-quinone needs GAFF "
+           f"(AmberTools) or SMIRNOFF (openff-toolkit), neither installable "
+           f"from PyPI, so this cannot test the complex - only whether the "
+           f"side chain that would make a contact stays where the "
+           f"rigid-backbone design put it.", "",
+           "RMSD is measured after Kabsch superposition on CA; chi1 is an "
+           "internal coordinate and needs no alignment. A stable chi1 with a "
+           "large side-chain RMSD means the rotamer base is held while the "
+           "distal atoms swing.", "",
+           "| structure | replica | CA RMSD (Å) | residue | side-chain RMSD (Å) "
+           "| chi1 (deg) |", "|---|---|---|---|---|---|"]
+    for run in md["runs"]:
+        if "error" in run:
+            out.append(f"| {run['label']} | - | error | - | - | - |")
+            continue
+        for rep in run["replicas"]:
+            first = True
+            for resseq, v in sorted(rep["sidechains"].items(),
+                                    key=lambda kv: int(kv[0])):
+                chi = ("-" if v["chi1_mean"] is None
+                       else f"{v['chi1_mean']:.0f} ± {v['chi1_sd']:.0f}")
+                out.append(
+                    f"| {run['label'] if first else ''} "
+                    f"| {rep['replica'] if first else ''} "
+                    f"| {fmt(rep['ca_rmsd_mean']) if first else ''} "
+                    f"| {resseq} | {fmt(v['sidechain_rmsd_mean'])} "
+                    f"(max {fmt(v['sidechain_rmsd_max'])}) | {chi} |"
+                )
+                first = False
+    out += [""]
+    # Which designed side chains held their modelled rotamer?
+    for run in md["runs"]:
+        if "error" in run or run.get("which") != "designed":
+            continue
+        stable, mobile = [], []
+        for resseq in sorted({k for r in run["replicas"]
+                              for k in r["sidechains"]}, key=int):
+            sds = [r["sidechains"][resseq]["chi1_sd"]
+                   for r in run["replicas"]
+                   if resseq in r["sidechains"]
+                   and r["sidechains"][resseq]["chi1_sd"] is not None]
+            rms = [r["sidechains"][resseq]["sidechain_rmsd_mean"]
+                   for r in run["replicas"] if resseq in r["sidechains"]]
+            if sds and max(sds) <= 25 and rms and max(rms) <= 2.0:
+                stable.append(resseq)
+            else:
+                mobile.append(resseq)
+        out += [f"**{run['label']}**: held their modelled rotamer - "
+                f"{', '.join(stable) if stable else 'none'}; "
+                f"moved - {', '.join(mobile) if mobile else 'none'}.", ""]
+    out += ["Side chains that do not stay where the design placed them cannot "
+            "be relied on to make the contacts the design was credited for. "
+            "Combined with the hydrogen-bond audit above, the structural "
+            "premise of these designs is weaker than the docking scores "
+            "suggest, and the pocket-volume and CA-RMSD numbers show the fold "
+            "itself is not the problem.", ""]
+    return out
+
+
 def section_evaluation(evals: list[tuple[str, dict]]) -> list[str]:
     """Matched evaluation, over one or more independent replicates."""
     if not evals:
@@ -604,6 +670,7 @@ def main() -> None:
     lines += section_vina(load(r / "results" / "vina_crosscheck.json"))
     lines += section_hbond_geometry(load(r / "results" / "hbond_geometry.json"))
     lines += section_stereo(load(r / "results" / "stereochemistry.json"))
+    lines += section_md(load(r / "results" / "md_stability.json"))
     lines += section_evaluation(evals)
 
     if len(designs) > 1:
