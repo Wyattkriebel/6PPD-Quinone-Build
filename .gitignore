@@ -1,0 +1,25 @@
+# virtualenv and build artefacts
+.venv/
+*.egg-info/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Cached third-party downloads. Regenerate with the pipeline; these are
+# other people's data (RCSB PDB entries, PDB chemical components) and are
+# large, so they are not vendored here.
+data/pdb/
+data/ccd/
+data/scaffolds/
+data/rotamers.npz
+
+# OS noise
+.DS_Store
+
+# Third-party binary: not vendored. tools/vina.lock.json pins the official
+# release SHA-256 so a local copy can be verified (see README).
+tools/vina
+
+# Bulk PDBQT intermediates from the Vina cross-check; the JSON summary and
+# the log are the durable records.
+results/vina_xval/

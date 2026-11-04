@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ppdq"
+version = "0.1.0"
+description = "Computational workflow for designing protein binders of 6PPD-quinone"
+requires-python = ">=3.10"
+dependencies = [
+    "rdkit>=2024.3",
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "biopython>=1.83",
+    "requests>=2.31",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
