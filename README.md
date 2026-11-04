@@ -63,6 +63,14 @@ supported by the models as built.** The Vina affinity change for 4IAW stands
 selectivity rationale, which rested on reading the two carbonyls that 6PPD
 lacks, does not.
 
+Short MD (0.5 ns x 2 replicas, Amber14/GBn2) agrees. Of 4IAW's four
+designed side chains only F123Y holds its modelled rotamer; **A40R — the
+residue credited with the carbonyl hydrogen bond — swings freely** (chi1 sd
+46–70 degrees), and the V167W indole moves ~4 A. The fold itself is fine:
+CA RMSD and pocket volume match the wild type, so this is not a stability
+problem, just bulky side chains not staying where a rotamer library put
+them.
+
 ### The ligand is racemic, and one scaffold cares
 
 6PPD-quinone has an unspecified stereocentre; the contaminant is racemic.
