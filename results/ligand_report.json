@@ -1,0 +1,886 @@
+{
+  "6PPDQ": {
+    "reference": {
+      "cid": 154926030,
+      "smiles": "CC(C)CC(C)NC1=CC(=O)C(=CC1=O)NC2=CC=CC=C2",
+      "formula": "C18H22N2O2",
+      "mw": 298.4,
+      "xlogp": 4.1,
+      "iupac": "2-anilino-5-(4-methylpentan-2-ylamino)cyclohexa-2,5-diene-1,4-dione",
+      "role": "target toxicant"
+    },
+    "descriptors": {
+      "formula": "C18H22N2O2",
+      "mw": 298.39,
+      "heavy_atoms": 22,
+      "clogp": 3.04,
+      "tpsa": 58.2,
+      "hbd": 2,
+      "hba": 4,
+      "rotatable_bonds": 6,
+      "aromatic_rings": 1,
+      "rings": 2,
+      "fraction_csp3": 0.333,
+      "vdw_volume_A3": 291.7
+    },
+    "shape": {
+      "principal_extents_A": [
+        12.53,
+        4.78,
+        4.03
+      ],
+      "radius_of_gyration_A": 4.18,
+      "max_dimension_A": 12.76
+    },
+    "quinone_axis": {
+      "available": true,
+      "o_o_distance_A": 5.31,
+      "o1": [
+        2.01,
+        -1.697,
+        -1.948
+      ],
+      "o2": [
+        -0.237,
+        0.288,
+        2.43
+      ]
+    },
+    "n_conformers_kept": 60,
+    "conformer_energies": [
+      {
+        "conf_id": 196,
+        "mmff94s_energy": 73.454,
+        "relative_energy": 0.0
+      },
+      {
+        "conf_id": 15,
+        "mmff94s_energy": 73.454,
+        "relative_energy": 0.0
+      },
+      {
+        "conf_id": 158,
+        "mmff94s_energy": 73.473,
+        "relative_energy": 0.019
+      },
+      {
+        "conf_id": 129,
+        "mmff94s_energy": 74.5,
+        "relative_energy": 1.046
+      },
+      {
+        "conf_id": 94,
+        "mmff94s_energy": 74.518,
+        "relative_energy": 1.063
+      },
+      {
+        "conf_id": 193,
+        "mmff94s_energy": 74.518,
+        "relative_energy": 1.063
+      },
+      {
+        "conf_id": 195,
+        "mmff94s_energy": 74.71,
+        "relative_energy": 1.255
+      },
+      {
+        "conf_id": 218,
+        "mmff94s_energy": 74.71,
+        "relative_energy": 1.255
+      },
+      {
+        "conf_id": 105,
+        "mmff94s_energy": 74.728,
+        "relative_energy": 1.274
+      },
+      {
+        "conf_id": 63,
+        "mmff94s_energy": 74.728,
+        "relative_energy": 1.274
+      },
+      {
+        "conf_id": 10,
+        "mmff94s_energy": 74.845,
+        "relative_energy": 1.39
+      },
+      {
+        "conf_id": 30,
+        "mmff94s_energy": 75.528,
+        "relative_energy": 2.074
+      },
+      {
+        "conf_id": 140,
+        "mmff94s_energy": 75.53,
+        "relative_energy": 2.076
+      },
+      {
+        "conf_id": 131,
+        "mmff94s_energy": 76.052,
+        "relative_energy": 2.598
+      },
+      {
+        "conf_id": 157,
+        "mmff94s_energy": 76.328,
+        "relative_energy": 2.874
+      },
+      {
+        "conf_id": 217,
+        "mmff94s_energy": 76.333,
+        "relative_energy": 2.879
+      },
+      {
+        "conf_id": 119,
+        "mmff94s_energy": 76.333,
+        "relative_energy": 2.879
+      },
+      {
+        "conf_id": 5,
+        "mmff94s_energy": 77.058,
+        "relative_energy": 3.604
+      },
+      {
+        "conf_id": 61,
+        "mmff94s_energy": 77.106,
+        "relative_energy": 3.652
+      },
+      {
+        "conf_id": 77,
+        "mmff94s_energy": 77.137,
+        "relative_energy": 3.683
+      },
+      {
+        "conf_id": 59,
+        "mmff94s_energy": 77.17,
+        "relative_energy": 3.716
+      },
+      {
+        "conf_id": 27,
+        "mmff94s_energy": 77.173,
+        "relative_energy": 3.719
+      },
+      {
+        "conf_id": 168,
+        "mmff94s_energy": 77.173,
+        "relative_energy": 3.719
+      },
+      {
+        "conf_id": 32,
+        "mmff94s_energy": 77.425,
+        "relative_energy": 3.971
+      },
+      {
+        "conf_id": 106,
+        "mmff94s_energy": 77.425,
+        "relative_energy": 3.971
+      },
+      {
+        "conf_id": 114,
+        "mmff94s_energy": 77.436,
+        "relative_energy": 3.982
+      },
+      {
+        "conf_id": 2,
+        "mmff94s_energy": 77.496,
+        "relative_energy": 4.042
+      },
+      {
+        "conf_id": 84,
+        "mmff94s_energy": 77.605,
+        "relative_energy": 4.151
+      },
+      {
+        "conf_id": 52,
+        "mmff94s_energy": 77.623,
+        "relative_energy": 4.169
+      },
+      {
+        "conf_id": 141,
+        "mmff94s_energy": 77.803,
+        "relative_energy": 4.349
+      },
+      {
+        "conf_id": 23,
+        "mmff94s_energy": 78.083,
+        "relative_energy": 4.629
+      },
+      {
+        "conf_id": 29,
+        "mmff94s_energy": 78.346,
+        "relative_energy": 4.892
+      },
+      {
+        "conf_id": 49,
+        "mmff94s_energy": 78.346,
+        "relative_energy": 4.892
+      },
+      {
+        "conf_id": 107,
+        "mmff94s_energy": 78.487,
+        "relative_energy": 5.033
+      },
+      {
+        "conf_id": 116,
+        "mmff94s_energy": 78.51,
+        "relative_energy": 5.056
+      },
+      {
+        "conf_id": 33,
+        "mmff94s_energy": 79.221,
+        "relative_energy": 5.767
+      },
+      {
+        "conf_id": 16,
+        "mmff94s_energy": 79.392,
+        "relative_energy": 5.938
+      },
+      {
+        "conf_id": 109,
+        "mmff94s_energy": 79.706,
+        "relative_energy": 6.252
+      },
+      {
+        "conf_id": 178,
+        "mmff94s_energy": 79.776,
+        "relative_energy": 6.322
+      },
+      {
+        "conf_id": 88,
+        "mmff94s_energy": 79.776,
+        "relative_energy": 6.322
+      },
+      {
+        "conf_id": 24,
+        "mmff94s_energy": 79.986,
+        "relative_energy": 6.532
+      },
+      {
+        "conf_id": 0,
+        "mmff94s_energy": 80.805,
+        "relative_energy": 7.351
+      },
+      {
+        "conf_id": 190,
+        "mmff94s_energy": 81.226,
+        "relative_energy": 7.772
+      },
+      {
+        "conf_id": 103,
+        "mmff94s_energy": 81.226,
+        "relative_energy": 7.772
+      },
+      {
+        "conf_id": 43,
+        "mmff94s_energy": 82.096,
+        "relative_energy": 8.642
+      },
+      {
+        "conf_id": 81,
+        "mmff94s_energy": 82.296,
+        "relative_energy": 8.841
+      },
+      {
+        "conf_id": 189,
+        "mmff94s_energy": 82.697,
+        "relative_energy": 9.242
+      },
+      {
+        "conf_id": 209,
+        "mmff94s_energy": 83.387,
+        "relative_energy": 9.933
+      },
+      {
+        "conf_id": 76,
+        "mmff94s_energy": 83.392,
+        "relative_energy": 9.938
+      },
+      {
+        "conf_id": 25,
+        "mmff94s_energy": 83.741,
+        "relative_energy": 10.287
+      },
+      {
+        "conf_id": 170,
+        "mmff94s_energy": 83.788,
+        "relative_energy": 10.333
+      },
+      {
+        "conf_id": 212,
+        "mmff94s_energy": 83.906,
+        "relative_energy": 10.452
+      },
+      {
+        "conf_id": 53,
+        "mmff94s_energy": 83.906,
+        "relative_energy": 10.452
+      },
+      {
+        "conf_id": 89,
+        "mmff94s_energy": 83.919,
+        "relative_energy": 10.465
+      },
+      {
+        "conf_id": 97,
+        "mmff94s_energy": 84.005,
+        "relative_energy": 10.551
+      },
+      {
+        "conf_id": 223,
+        "mmff94s_energy": 84.005,
+        "relative_energy": 10.551
+      },
+      {
+        "conf_id": 60,
+        "mmff94s_energy": 84.121,
+        "relative_energy": 10.667
+      },
+      {
+        "conf_id": 180,
+        "mmff94s_energy": 84.426,
+        "relative_energy": 10.971
+      },
+      {
+        "conf_id": 138,
+        "mmff94s_energy": 84.791,
+        "relative_energy": 11.336
+      },
+      {
+        "conf_id": 198,
+        "mmff94s_energy": 84.972,
+        "relative_energy": 11.518
+      }
+    ],
+    "pharmacophore": [
+      {
+        "kind": "acceptor_quinone_O",
+        "atom_indices": [
+          10,
+          9
+        ],
+        "centroid": [
+          1.7520257229473573,
+          -1.4427186127138696,
+          -1.451056436366164
+        ],
+        "normal": null
+      },
+      {
+        "kind": "acceptor_quinone_O",
+        "atom_indices": [
+          14,
+          13
+        ],
+        "centroid": [
+          0.015996990522566756,
+          0.0716034752231553,
+          1.9126149501823877
+        ],
+        "normal": null
+      },
+      {
+        "kind": "donor_NH",
+        "atom_indices": [
+          6
+        ],
+        "centroid": [
+          -1.9427960176536343,
+          -0.7624556203933179,
+          0.5632311940051096
+        ],
+        "normal": null
+      },
+      {
+        "kind": "donor_NH",
+        "atom_indices": [
+          15
+        ],
+        "centroid": [
+          3.692120077512727,
+          -0.5105652827410359,
+          -0.19615429967267975
+        ],
+        "normal": null
+      },
+      {
+        "kind": "aromatic_ring",
+        "atom_indices": [
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "centroid": [
+          5.870524425154329,
+          0.9135172079773116,
+          0.8886644654447378
+        ],
+        "normal": [
+          -0.14672539642143761,
+          -0.4684757404652812,
+          0.87120728798632
+        ]
+      },
+      {
+        "kind": "quinone_ring",
+        "atom_indices": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "centroid": [
+          0.8816662159014533,
+          -0.6647592202122872,
+          0.21863818464018142
+        ],
+        "normal": [
+          0.10034896867509473,
+          -0.8871748541024489,
+          0.45038967876067415
+        ]
+      },
+      {
+        "kind": "hydrophobic_tail",
+        "atom_indices": [
+          5,
+          4,
+          3,
+          1,
+          0,
+          2
+        ],
+        "centroid": [
+          -4.028045487179039,
+          -0.10590206719549729,
+          -0.4082307429692588
+        ],
+        "normal": null
+      }
+    ],
+    "pharmacophore_counts": {
+      "acceptor_quinone_O": 2,
+      "donor_NH": 2,
+      "aromatic_ring": 1,
+      "quinone_ring": 1,
+      "hydrophobic_tail": 1
+    }
+  },
+  "6PPD": {
+    "reference": {
+      "cid": 13101,
+      "smiles": "CC(C)CC(C)NC1=CC=C(C=C1)NC2=CC=CC=C2",
+      "formula": "C18H24N2",
+      "mw": 268.4,
+      "xlogp": 5.6,
+      "iupac": "4-N-(4-methylpentan-2-yl)-1-N-phenylbenzene-1,4-diamine",
+      "role": "parent antioxidant / selectivity counter-screen"
+    },
+    "descriptors": {
+      "formula": "C18H24N2",
+      "mw": 268.4,
+      "heavy_atoms": 20,
+      "clogp": 5.28,
+      "tpsa": 24.06,
+      "hbd": 2,
+      "hba": 2,
+      "rotatable_bonds": 6,
+      "aromatic_rings": 2,
+      "rings": 2,
+      "fraction_csp3": 0.333,
+      "vdw_volume_A3": 280.0
+    },
+    "shape": {
+      "principal_extents_A": [
+        12.91,
+        4.0,
+        3.6
+      ],
+      "radius_of_gyration_A": 4.22,
+      "max_dimension_A": 13.05
+    },
+    "quinone_axis": {
+      "available": false,
+      "n_carbonyls": 0
+    },
+    "n_conformers_kept": 56,
+    "conformer_energies": [
+      {
+        "conf_id": 62,
+        "mmff94s_energy": 27.352,
+        "relative_energy": 0.0
+      },
+      {
+        "conf_id": 32,
+        "mmff94s_energy": 27.352,
+        "relative_energy": 0.0
+      },
+      {
+        "conf_id": 45,
+        "mmff94s_energy": 27.353,
+        "relative_energy": 0.001
+      },
+      {
+        "conf_id": 38,
+        "mmff94s_energy": 27.353,
+        "relative_energy": 0.001
+      },
+      {
+        "conf_id": 5,
+        "mmff94s_energy": 27.36,
+        "relative_energy": 0.007
+      },
+      {
+        "conf_id": 55,
+        "mmff94s_energy": 27.364,
+        "relative_energy": 0.011
+      },
+      {
+        "conf_id": 44,
+        "mmff94s_energy": 27.364,
+        "relative_energy": 0.011
+      },
+      {
+        "conf_id": 74,
+        "mmff94s_energy": 28.315,
+        "relative_energy": 0.962
+      },
+      {
+        "conf_id": 71,
+        "mmff94s_energy": 28.326,
+        "relative_energy": 0.974
+      },
+      {
+        "conf_id": 22,
+        "mmff94s_energy": 28.33,
+        "relative_energy": 0.978
+      },
+      {
+        "conf_id": 41,
+        "mmff94s_energy": 28.33,
+        "relative_energy": 0.978
+      },
+      {
+        "conf_id": 59,
+        "mmff94s_energy": 28.34,
+        "relative_energy": 0.987
+      },
+      {
+        "conf_id": 19,
+        "mmff94s_energy": 28.607,
+        "relative_energy": 1.255
+      },
+      {
+        "conf_id": 8,
+        "mmff94s_energy": 28.613,
+        "relative_energy": 1.261
+      },
+      {
+        "conf_id": 68,
+        "mmff94s_energy": 28.613,
+        "relative_energy": 1.261
+      },
+      {
+        "conf_id": 4,
+        "mmff94s_energy": 28.615,
+        "relative_energy": 1.262
+      },
+      {
+        "conf_id": 34,
+        "mmff94s_energy": 28.623,
+        "relative_energy": 1.27
+      },
+      {
+        "conf_id": 23,
+        "mmff94s_energy": 28.746,
+        "relative_energy": 1.393
+      },
+      {
+        "conf_id": 67,
+        "mmff94s_energy": 29.507,
+        "relative_energy": 2.155
+      },
+      {
+        "conf_id": 33,
+        "mmff94s_energy": 29.512,
+        "relative_energy": 2.16
+      },
+      {
+        "conf_id": 10,
+        "mmff94s_energy": 29.523,
+        "relative_energy": 2.171
+      },
+      {
+        "conf_id": 37,
+        "mmff94s_energy": 30.384,
+        "relative_energy": 3.032
+      },
+      {
+        "conf_id": 6,
+        "mmff94s_energy": 30.386,
+        "relative_energy": 3.034
+      },
+      {
+        "conf_id": 2,
+        "mmff94s_energy": 30.721,
+        "relative_energy": 3.368
+      },
+      {
+        "conf_id": 40,
+        "mmff94s_energy": 31.003,
+        "relative_energy": 3.651
+      },
+      {
+        "conf_id": 11,
+        "mmff94s_energy": 31.018,
+        "relative_energy": 3.666
+      },
+      {
+        "conf_id": 24,
+        "mmff94s_energy": 31.133,
+        "relative_energy": 3.78
+      },
+      {
+        "conf_id": 57,
+        "mmff94s_energy": 31.14,
+        "relative_energy": 3.788
+      },
+      {
+        "conf_id": 21,
+        "mmff94s_energy": 31.142,
+        "relative_energy": 3.789
+      },
+      {
+        "conf_id": 63,
+        "mmff94s_energy": 31.15,
+        "relative_energy": 3.797
+      },
+      {
+        "conf_id": 28,
+        "mmff94s_energy": 31.386,
+        "relative_energy": 4.033
+      },
+      {
+        "conf_id": 49,
+        "mmff94s_energy": 31.389,
+        "relative_energy": 4.036
+      },
+      {
+        "conf_id": 9,
+        "mmff94s_energy": 31.4,
+        "relative_energy": 4.048
+      },
+      {
+        "conf_id": 69,
+        "mmff94s_energy": 31.41,
+        "relative_energy": 4.057
+      },
+      {
+        "conf_id": 60,
+        "mmff94s_energy": 31.41,
+        "relative_energy": 4.057
+      },
+      {
+        "conf_id": 52,
+        "mmff94s_energy": 31.541,
+        "relative_energy": 4.189
+      },
+      {
+        "conf_id": 43,
+        "mmff94s_energy": 31.564,
+        "relative_energy": 4.211
+      },
+      {
+        "conf_id": 15,
+        "mmff94s_energy": 31.768,
+        "relative_energy": 4.415
+      },
+      {
+        "conf_id": 13,
+        "mmff94s_energy": 31.776,
+        "relative_energy": 4.423
+      },
+      {
+        "conf_id": 1,
+        "mmff94s_energy": 32.106,
+        "relative_energy": 4.753
+      },
+      {
+        "conf_id": 48,
+        "mmff94s_energy": 32.106,
+        "relative_energy": 4.753
+      },
+      {
+        "conf_id": 16,
+        "mmff94s_energy": 32.11,
+        "relative_energy": 4.758
+      },
+      {
+        "conf_id": 25,
+        "mmff94s_energy": 32.115,
+        "relative_energy": 4.763
+      },
+      {
+        "conf_id": 3,
+        "mmff94s_energy": 32.452,
+        "relative_energy": 5.099
+      },
+      {
+        "conf_id": 56,
+        "mmff94s_energy": 32.455,
+        "relative_energy": 5.103
+      },
+      {
+        "conf_id": 73,
+        "mmff94s_energy": 32.459,
+        "relative_energy": 5.106
+      },
+      {
+        "conf_id": 70,
+        "mmff94s_energy": 32.461,
+        "relative_energy": 5.108
+      },
+      {
+        "conf_id": 39,
+        "mmff94s_energy": 32.461,
+        "relative_energy": 5.108
+      },
+      {
+        "conf_id": 26,
+        "mmff94s_energy": 32.873,
+        "relative_energy": 5.521
+      },
+      {
+        "conf_id": 42,
+        "mmff94s_energy": 33.308,
+        "relative_energy": 5.955
+      },
+      {
+        "conf_id": 14,
+        "mmff94s_energy": 33.317,
+        "relative_energy": 5.965
+      },
+      {
+        "conf_id": 46,
+        "mmff94s_energy": 33.329,
+        "relative_energy": 5.977
+      },
+      {
+        "conf_id": 29,
+        "mmff94s_energy": 33.501,
+        "relative_energy": 6.148
+      },
+      {
+        "conf_id": 50,
+        "mmff94s_energy": 34.14,
+        "relative_energy": 6.788
+      },
+      {
+        "conf_id": 66,
+        "mmff94s_energy": 34.851,
+        "relative_energy": 7.498
+      },
+      {
+        "conf_id": 35,
+        "mmff94s_energy": 35.157,
+        "relative_energy": 7.805
+      }
+    ],
+    "pharmacophore": [
+      {
+        "kind": "donor_NH",
+        "atom_indices": [
+          6
+        ],
+        "centroid": [
+          -1.8882085206786223,
+          0.9217292156947636,
+          0.40042987935168906
+        ],
+        "normal": null
+      },
+      {
+        "kind": "donor_NH",
+        "atom_indices": [
+          13
+        ],
+        "centroid": [
+          3.557982753414314,
+          -0.3194352743237345,
+          1.1638607754612904
+        ],
+        "normal": null
+      },
+      {
+        "kind": "aromatic_ring",
+        "atom_indices": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "centroid": [
+          0.8279457929161923,
+          0.2831337576606539,
+          0.7287391801152564
+        ],
+        "normal": [
+          -0.2562286323364723,
+          -0.9424107232888446,
+          0.2149625934928625
+        ]
+      },
+      {
+        "kind": "aromatic_ring",
+        "atom_indices": [
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "centroid": [
+          5.820571696708292,
+          -0.3546096490816614,
+          -0.521559427292681
+        ],
+        "normal": [
+          -0.41455913588593385,
+          -0.7456923380227631,
+          -0.521616391486745
+        ]
+      },
+      {
+        "kind": "hydrophobic_tail",
+        "atom_indices": [
+          5,
+          4,
+          3,
+          1,
+          0,
+          2
+        ],
+        "centroid": [
+          -3.961694635662473,
+          0.028004654091408194,
+          -0.39694926658047364
+        ],
+        "normal": null
+      }
+    ],
+    "pharmacophore_counts": {
+      "acceptor_quinone_O": 0,
+      "donor_NH": 2,
+      "aromatic_ring": 2,
+      "quinone_ring": 0,
+      "hydrophobic_tail": 1
+    }
+  }
+}

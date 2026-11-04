@@ -1,0 +1,390 @@
+{
+  "scaffold": {
+    "pdb": "1RBP",
+    "chain": "A",
+    "title": "CRYSTALLOGRAPHIC REFINEMENT OF HUMAN SERUM RETINOL BINDING PROTEIN AT 2 ANGSTROMS RESOLUTI",
+    "family": "lipocalin",
+    "resolution": 2.0,
+    "length": 175
+  },
+  "pocket": {
+    "rank": 1,
+    "volume_A3": 128.0,
+    "n_grid_points": 250,
+    "centroid": [
+      31.77,
+      19.61,
+      48.39
+    ],
+    "extents_A": [
+      17.5,
+      6.6,
+      6.1
+    ],
+    "max_buriedness": 7,
+    "n_lining_residues": 28,
+    "hydrophobic_fraction": 0.68,
+    "aromatic_fraction": 0.32,
+    "lining_residues": [
+      "LEU35",
+      "PHE36",
+      "LEU37",
+      "ILE41",
+      "ALA43",
+      "PHE45",
+      "ALA55",
+      "THR56",
+      "ALA57",
+      "VAL61",
+      "LEU63",
+      "ALA71",
+      "MET73",
+      "VAL74",
+      "GLY75",
+      "PHE77",
+      "MET88",
+      "TYR90",
+      "PHE96",
+      "LEU97",
+      "GLN98",
+      "ASP102",
+      "HIS104",
+      "GLN117",
+      "ARG121",
+      "TYR133",
+      "PHE135",
+      "PHE137"
+    ]
+  },
+  "designable_positions": [
+    "L35",
+    "L37",
+    "I41",
+    "A43",
+    "F45",
+    "A55",
+    "A57",
+    "V61",
+    "L63",
+    "V69",
+    "A71",
+    "M73",
+    "F77",
+    "M88",
+    "Y90",
+    "L97",
+    "Q98",
+    "D102",
+    "H104",
+    "Q117",
+    "R121",
+    "Y133",
+    "F135",
+    "F137"
+  ],
+  "mutations": [
+    {
+      "mutation": "M73N",
+      "chain": "A",
+      "resseq": 73,
+      "from": "MET",
+      "to": "ASN",
+      "rotamer_index": 14,
+      "delta_total": -0.67,
+      "e_ligand": -0.68,
+      "e_environment": 7.37,
+      "wt_total": 7.36,
+      "hbonds_to_quinone_O": 1,
+      "wt_hbonds_to_quinone_O": 0,
+      "e_6PPD_counter": -0.57,
+      "discrimination_vs_6PPD": 0.11,
+      "charge_desolvation_penalty": 0.0
+    }
+  ],
+  "design_trace": [
+    {
+      "pass": 1,
+      "position": "L37",
+      "to": "GLN",
+      "gain": -1.64,
+      "hbonds": 1,
+      "discrimination": 0.34,
+      "charge_penalty": 0.0
+    },
+    {
+      "pass": 1,
+      "position": "I41",
+      "to": "HIS",
+      "gain": -2.06,
+      "hbonds": 0,
+      "discrimination": 0.3,
+      "charge_penalty": 0.0
+    },
+    {
+      "pass": 1,
+      "position": "V61",
+      "to": "ALA",
+      "gain": -2.55,
+      "hbonds": 0,
+      "discrimination": 0.0,
+      "charge_penalty": 0.0
+    },
+    {
+      "pass": 1,
+      "position": "V69",
+      "to": "TYR",
+      "gain": -3.87,
+      "hbonds": 0,
+      "discrimination": 0.0,
+      "charge_penalty": 0.0
+    },
+    {
+      "pass": 1,
+      "position": "M73",
+      "to": "ASN",
+      "gain": -1.28,
+      "hbonds": 1,
+      "discrimination": 0.11,
+      "charge_penalty": 0.0
+    },
+    {
+      "pass": 1,
+      "position": "F77",
+      "to": "TYR",
+      "gain": -0.43,
+      "hbonds": 0,
+      "discrimination": 0.0,
+      "charge_penalty": 0.0
+    },
+    {
+      "pass": 1,
+      "position": "M88",
+      "to": "ALA",
+      "gain": -0.58,
+      "hbonds": 0,
+      "discrimination": 0.0,
+      "charge_penalty": 0.0
+    },
+    {
+      "pass": 1,
+      "position": "H104",
+      "to": "PHE",
+      "gain": -0.74,
+      "hbonds": 0,
+      "discrimination": 0.0,
+      "charge_penalty": 0.0
+    },
+    {
+      "pass": 2,
+      "position": "I41",
+      "to": "HIS",
+      "gain": -2.07,
+      "hbonds": 0,
+      "discrimination": 0.3,
+      "charge_penalty": 0.0
+    },
+    {
+      "pass": 2,
+      "position": "V61",
+      "to": "LEU",
+      "gain": -2.67,
+      "hbonds": 0,
+      "discrimination": 0.0,
+      "charge_penalty": 0.0
+    },
+    {
+      "pass": 2,
+      "position": "L63",
+      "to": "TRP",
+      "gain": -0.69,
+      "hbonds": 0,
+      "discrimination": 0.0,
+      "charge_penalty": 0.0
+    },
+    {
+      "pass": 2,
+      "position": "V69",
+      "to": "TYR",
+      "gain": -4.67,
+      "hbonds": 0,
+      "discrimination": 0.0,
+      "charge_penalty": 0.0
+    },
+    {
+      "pass": 2,
+      "position": "M73",
+      "to": "ASN",
+      "gain": -1.28,
+      "hbonds": 1,
+      "discrimination": 0.11,
+      "charge_penalty": 0.0
+    },
+    {
+      "pass": 2,
+      "position": "M88",
+      "to": "ALA",
+      "gain": -0.57,
+      "hbonds": 0,
+      "discrimination": 0.0,
+      "charge_penalty": 0.0
+    },
+    {
+      "pass": 3,
+      "position": "I41",
+      "to": "HIS",
+      "gain": -2.07,
+      "hbonds": 0,
+      "discrimination": 0.3,
+      "charge_penalty": 0.0
+    },
+    {
+      "pass": 3,
+      "position": "V61",
+      "to": "LEU",
+      "gain": -2.76,
+      "hbonds": 0,
+      "discrimination": 0.0,
+      "charge_penalty": 0.0
+    }
+  ],
+  "acceptance_log": [
+    {
+      "mutation": "V69Y",
+      "objective": -9.08,
+      "previous_objective": -9.12,
+      "6PPDQ": -8.59,
+      "6PPD": -8.1,
+      "accepted": false
+    },
+    {
+      "mutation": "V61L",
+      "objective": -9.12,
+      "previous_objective": -9.12,
+      "6PPDQ": -8.43,
+      "6PPD": -7.75,
+      "accepted": false
+    },
+    {
+      "mutation": "I41H",
+      "objective": -9.01,
+      "previous_objective": -9.12,
+      "6PPDQ": -8.49,
+      "6PPD": -7.97,
+      "accepted": false
+    },
+    {
+      "mutation": "L37Q",
+      "objective": -7.45,
+      "previous_objective": -9.12,
+      "6PPDQ": -7.81,
+      "6PPD": -8.18,
+      "accepted": false
+    },
+    {
+      "mutation": "M73N",
+      "objective": -9.71,
+      "previous_objective": -9.12,
+      "6PPDQ": -8.74,
+      "6PPD": -7.77,
+      "accepted": true
+    },
+    {
+      "mutation": "H104F",
+      "objective": -9.38,
+      "previous_objective": -9.71,
+      "6PPDQ": -8.59,
+      "6PPD": -7.79,
+      "accepted": false
+    },
+    {
+      "mutation": "L63W",
+      "objective": -9.72,
+      "previous_objective": -9.71,
+      "6PPDQ": -8.74,
+      "6PPD": -7.76,
+      "accepted": false
+    },
+    {
+      "mutation": "M88A",
+      "objective": -9.66,
+      "previous_objective": -9.71,
+      "6PPDQ": -8.9,
+      "6PPD": -8.14,
+      "accepted": false
+    },
+    {
+      "mutation": "F77Y",
+      "objective": -9.47,
+      "previous_objective": -9.71,
+      "6PPDQ": -8.78,
+      "6PPD": -8.1,
+      "accepted": false
+    }
+  ],
+  "discrimination_cap": 1.0,
+  "hbond_bonus_used": 0.5,
+  "selectivity_weight_used": 1.0,
+  "charge_burial_penalty": 2.5,
+  "wild_type": {
+    "6PPDQ_affinity": -8.59,
+    "6PPD_affinity": -8.09,
+    "selectivity": -0.5,
+    "interface": {
+      "n_contacts_within_4.5A": 128,
+      "ligand_atoms_in_contact": "22/22",
+      "hbonds_to_quinone_O": 1,
+      "hbond_partners": [
+        "ARG121:NH2"
+      ]
+    },
+    "top5_6PPDQ": [
+      -8.59,
+      -7.92,
+      -7.37,
+      -5.99,
+      -7.08
+    ]
+  },
+  "designed": {
+    "6PPDQ_affinity": -8.76,
+    "6PPD_affinity": -8.09,
+    "selectivity": -0.67,
+    "interface": {
+      "n_contacts_within_4.5A": 129,
+      "ligand_atoms_in_contact": "22/22",
+      "hbonds_to_quinone_O": 2,
+      "hbond_partners": [
+        "ARG121:NH2",
+        "ASN73:ND2"
+      ]
+    },
+    "top5_6PPDQ": [
+      -8.76,
+      -7.99,
+      -7.47,
+      -6.03,
+      -7.11
+    ]
+  },
+  "improvement": {
+    "delta_6PPDQ_affinity": -0.17,
+    "delta_selectivity": -0.17
+  },
+  "sequences": {
+    "wild_type": "ERDCRVSSFRVKENFDKARFSGTWYAMAKKDPEGLFLQDNIVAEFSVDETGQMSATAKGRVRLLNNWDVCADMVGTFTDTEDPAKFKMKYWGVASFLQKGNDDHWIVDTDYDTYAVQYSCRLLNLDGTCADSYSFVFSRDPNGLPPEAQKIVRQRQEELCLARQYRLIVHNGYCD",
+    "designed": "ERDCRVSSFRVKENFDKARFSGTWYAMAKKDPEGLFLQDNIVAEFSVDETGQMSATAKGRVRLLNNWDVCADNVGTFTDTEDPAKFKMKYWGVASFLQKGNDDHWIVDTDYDTYAVQYSCRLLNLDGTCADSYSFVFSRDPNGLPPEAQKIVRQRQEELCLARQYRLIVHNGYCD",
+    "residue_range": [
+      1,
+      175
+    ],
+    "n_differences": 1
+  },
+  "caveats": [
+    "Rigid backbone; no backbone relaxation after mutation.",
+    "No explicit solvation, desolvation or configurational entropy, so absolute affinities are not predicted - only ranked.",
+    "Mutations were selected with the same scoring function used to evaluate them; blind re-docking at each acceptance step and the 6PPD counter-screen mitigate but do not remove this circularity.",
+    "Hydrogen bonds are counted by heavy-atom distance only, with no angular criterion.",
+    "Designed side chains were not repacked against neighbouring wild-type side chains outside the designable set.",
+    "Desolvation of buried charges is handled by an explicit, approximate penalty, not by a physical solvation model."
+  ]
+}

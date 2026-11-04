@@ -1,0 +1,66 @@
+preparing ligand ensembles ...
+  6PPD-quinone: 291.8 A^3, max dim 12.76 A, 40 conformers
+
+=== 1XKI  (lipocalin) human tear lipocalin (LCN1), promiscuous lipophile carrier
+    pocket: 376.8 A^3, buriedness 7, 45 lining residues, hydrophobic 0.51, aromatic 0.16
+    6PPD-Q  -6.04   6PPD  -5.81   selectivity -0.23
+
+=== 1L6M  (lipocalin) human siderocalin / NGAL (LCN2), catecholate-binding calyx
+    pocket: 243.2 A^3, buriedness 7, 30 lining residues, hydrophobic 0.4, aromatic 0.27
+    detector check vs DBS: 2.73 A from pocket centroid (overlaps)
+    6PPD-Q  -5.39   6PPD  -5.24   selectivity -0.15
+
+=== 3S26  (lipocalin) murine siderocalin (LCN2)
+    pocket: 103.4 A^3, buriedness 7, 22 lining residues, hydrophobic 0.41, aromatic 0.32
+    6PPD-Q  -5.30   6PPD  -6.02   selectivity +0.72
+
+=== 4IAW  (lipocalin) engineered human LCN2 Anticalin (C26) - reprogramming precedent
+    pocket: 715.8 A^3, buriedness 7, 52 lining residues, hydrophobic 0.44, aromatic 0.19
+    detector check vs LIZ: 4.47 A from pocket centroid (overlaps)
+    6PPD-Q  -6.91   6PPD  -5.92   selectivity -0.99
+
+=== 1BBP  (lipocalin) bilin-binding protein, classic Anticalin parent scaffold
+    pocket: 251.4 A^3, buriedness 7, 38 lining residues, hydrophobic 0.39, aromatic 0.42
+    detector check vs BLV: 1.87 A from pocket centroid (overlaps)
+    6PPD-Q  -7.78   6PPD  -7.84   selectivity +0.06
+
+=== 1EW3  (lipocalin) horse allergen Equ c 1
+    no pocket detected
+
+=== 1RBP  (lipocalin) serum retinol-binding protein
+    pocket: 128.0 A^3, buriedness 7, 28 lining residues, hydrophobic 0.68, aromatic 0.32
+    detector check vs RTL: 0.48 A from pocket centroid (overlaps)
+    6PPD-Q  -8.61   6PPD  -8.15   selectivity -0.46
+
+=== 1BEB  (lipocalin) bovine beta-lactoglobulin
+    pocket: 60.4 A^3, buriedness 7, 16 lining residues, hydrophobic 0.62, aromatic 0.0
+    6PPD-Q  -5.14   6PPD  -5.19   selectivity +0.05
+
+=== 1ADL  (FABP) adipocyte lipid-binding protein
+    pocket: 382.0 A^3, buriedness 7, 47 lining residues, hydrophobic 0.45, aromatic 0.11
+    detector check vs ACD: 2.01 A from pocket centroid (overlaps)
+    6PPD-Q  -7.89   6PPD  -7.88   selectivity -0.01
+
+=== 1LIB  (FABP) adipocyte lipid-binding protein, apo
+    pocket: 232.4 A^3, buriedness 7, 37 lining residues, hydrophobic 0.46, aromatic 0.11
+    6PPD-Q  -4.14   6PPD  -4.56   selectivity +0.42
+
+=== 1D4A  (flavoenzyme) human NQO1 - natural quinone-binding site (FAD-dependent)
+    pocket: 91.6 A^3, buriedness 7, 17 lining residues, hydrophobic 0.59, aromatic 0.29
+    detector check vs FAD: 12.66 A from pocket centroid (MISS)
+    6PPD-Q  -5.49   6PPD  -5.82   selectivity +0.33
+
+==============================================================================
+pdb    family       pocket A^3   6PPD-Q    6PPD    sel  pocket/ligand vol
+1RBP   lipocalin           128    -8.61   -8.15  -0.46  0.4x
+1ADL   FABP                382    -7.89   -7.88  -0.01  1.3x
+1BBP   lipocalin           251    -7.78   -7.84  +0.06  0.9x
+4IAW   lipocalin           716    -6.91   -5.92  -0.99  2.5x
+1XKI   lipocalin           377    -6.04   -5.81  -0.23  1.3x
+1D4A   flavoenzyme          92    -5.49   -5.82  +0.33  0.3x
+1L6M   lipocalin           243    -5.39   -5.24  -0.15  0.8x
+3S26   lipocalin           103    -5.30   -6.02  +0.72  0.3x
+1BEB   lipocalin            60    -5.14   -5.19  +0.05  0.2x
+1LIB   FABP                232    -4.14   -4.56  +0.42  0.8x
+
+wrote /Users/alec/Documents/6PPD-Quinone-Build/results/scaffold_screen/scaffold_screen.json

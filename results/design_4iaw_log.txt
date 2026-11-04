@@ -1,0 +1,76 @@
+designing on 4IAW chain A (lipocalin)
+  ENGINEERED HUMAN LIPOCALIN 2 (C26) IN COMPLEX WITH Y-DTPA
+  WT docking: 6PPD-Q -6.91, 6PPD -5.92, selectivity -0.99
+
+preparing ligands ...
+docking 6PPD-quinone into the wild-type pocket ...
+  best WT pose: -7.10 (strain 1.06)
+docking 6PPD into the wild-type pocket (counter-screen) ...
+  best WT 6PPD pose: -6.10
+
+17 pocket-lining residues, 16 designable (Q33, R36, A40, R43, Q54, M81, F83, Y106, F123, K125, Q127, Y132, S134, S136, H165, V167)
+
+scanning design alphabet x rotamers ...
+      pass 1: A40->R  obj -1.89  H-bonds 2  discrim +1.00  desolv +0.43
+      pass 1: R43->W  obj -1.98  H-bonds 0  discrim +0.54
+      pass 1: Q54->Y  obj -2.88  H-bonds 0  discrim +1.00
+      pass 1: M81->L  obj -1.81  H-bonds 0  discrim +1.00
+      pass 1: Y106->F  obj -0.58  H-bonds 0  discrim +0.02
+      pass 1: F123->Y  obj -0.77  H-bonds 0  discrim +0.45
+      pass 1: K125->Y  obj -3.15  H-bonds 0  discrim +1.00
+      pass 1: Q127->Y  obj -0.81  H-bonds 0  discrim +0.00
+      pass 1: H165->F  obj -0.70  H-bonds 0  discrim +0.12
+      pass 1: V167->W  obj -3.73  H-bonds 0  discrim +0.94
+      pass 2: R36->Q  obj -1.38  H-bonds 0  discrim +1.00
+      pass 2: A40->R  obj -1.82  H-bonds 2  discrim +1.00  desolv +0.69
+      pass 2: R43->W  obj -2.06  H-bonds 0  discrim +0.54
+      pass 2: Q54->Y  obj -2.91  H-bonds 0  discrim +1.00
+      pass 2: M81->L  obj -2.02  H-bonds 0  discrim +1.00
+      pass 2: Y106->F  obj -0.60  H-bonds 0  discrim +0.02
+      pass 2: F123->Y  obj -0.77  H-bonds 0  discrim +0.45
+      pass 2: K125->Y  obj -3.10  H-bonds 0  discrim +1.00
+      pass 2: H165->F  obj -0.70  H-bonds 0  discrim +0.12
+      pass 2: V167->W  obj -5.38  H-bonds 0  discrim +0.94
+
+11 candidate mutations proposed: V167W, K125Y, Q54Y, R36Q, R43W, M81L, A40R, H165F, Q127Y, F123Y, Y106F
+
+validating each candidate by blind re-docking ...
+      (objective = affinity(6PPD-Q) + w x selectivity, lower better)
+      wild type                6PPD-Q  -6.93  6PPD  -6.34  sel -0.59  objective  -7.81
+      +V167W                   6PPD-Q  -7.44  6PPD  -6.71  sel -0.73  objective  -8.52
+        -> accepted (V167W)
+      +K125Y                   6PPD-Q  -6.68  6PPD  -6.15  sel -0.53  objective  -7.47
+        -> rejected (K125Y); proxy gain did not survive re-docking
+      +Q54Y                    6PPD-Q  -6.82  6PPD  -6.29  sel -0.53  objective  -7.62
+        -> rejected (Q54Y); proxy gain did not survive re-docking
+      +R36Q                    6PPD-Q  -7.06  6PPD  -6.34  sel -0.72  objective  -8.13
+        -> rejected (R36Q); proxy gain did not survive re-docking
+      +R43W                    6PPD-Q  -6.89  6PPD  -6.69  sel -0.19  objective  -7.18
+        -> rejected (R43W); proxy gain did not survive re-docking
+      +M81L                    6PPD-Q  -7.05  6PPD  -6.14  sel -0.90  objective  -8.40
+        -> rejected (M81L); proxy gain did not survive re-docking
+      +A40R                    6PPD-Q  -7.75  6PPD  -7.16  sel -0.59  objective  -8.63
+        -> accepted (A40R)
+      +H165F                   6PPD-Q  -7.73  6PPD  -7.19  sel -0.55  objective  -8.55
+        -> rejected (H165F); proxy gain did not survive re-docking
+      +Q127Y                   6PPD-Q  -7.74  6PPD  -7.17  sel -0.57  objective  -8.60
+        -> rejected (Q127Y); proxy gain did not survive re-docking
+      +F123Y                   6PPD-Q  -7.76  6PPD  -6.94  sel -0.82  objective  -9.00
+        -> accepted (F123Y)
+      +Y106F                   6PPD-Q  -7.80  6PPD  -6.46  sel -1.34  objective  -9.82
+        -> accepted (Y106F)
+
+accepted 4 of 11 candidates: V167W, A40R, F123Y, Y106F
+
+re-docking both ligands into the designed pocket (blind) ...
+
+======================================================================
+                         6PPD-Q     6PPD  selectivity
+wild type 4IAW            -7.10    -6.10        -1.01
+designed                  -7.84    -6.77        -1.07
+
+H-bonds to quinone carbonyls: WT 3 -> designed 3 ['ARG40:NE', 'GLN33:NE2', 'SER136:OG']
+mutations: V167W, A40R, F123Y, Y106F
+sequence differences: 4
+
+wrote /Users/alec/Documents/6PPD-Quinone-Build/results/design/design_report_4iaw.json

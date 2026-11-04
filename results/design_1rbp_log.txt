@@ -1,0 +1,68 @@
+designing on 1RBP chain A (lipocalin)
+  CRYSTALLOGRAPHIC REFINEMENT OF HUMAN SERUM RETINOL BINDING PROTEIN AT 2 ANGSTROMS RESOLUTI
+  WT docking: 6PPD-Q -8.61, 6PPD -8.15, selectivity -0.46
+
+preparing ligands ...
+docking 6PPD-quinone into the wild-type pocket ...
+  best WT pose: -8.59 (strain 3.68)
+docking 6PPD into the wild-type pocket (counter-screen) ...
+  best WT 6PPD pose: -8.09
+
+27 pocket-lining residues, 24 designable (L35, L37, I41, A43, F45, A55, A57, V61, L63, V69, A71, M73, F77, M88, Y90, L97, Q98, D102, H104, Q117, R121, Y133, F135, F137)
+
+scanning design alphabet x rotamers ...
+      pass 1: L37->Q  obj -1.64  H-bonds 1  discrim +0.34
+      pass 1: I41->H  obj -2.06  H-bonds 0  discrim +0.30
+      pass 1: V61->A  obj -2.55  H-bonds 0  discrim +0.00
+      pass 1: V69->Y  obj -3.87  H-bonds 0  discrim +0.00
+      pass 1: M73->N  obj -1.28  H-bonds 1  discrim +0.11
+      pass 1: F77->Y  obj -0.43  H-bonds 0  discrim +0.00
+      pass 1: M88->A  obj -0.58  H-bonds 0  discrim +0.00
+      pass 1: H104->F  obj -0.74  H-bonds 0  discrim +0.00
+      pass 2: I41->H  obj -2.07  H-bonds 0  discrim +0.30
+      pass 2: V61->L  obj -2.67  H-bonds 0  discrim +0.00
+      pass 2: L63->W  obj -0.69  H-bonds 0  discrim +0.00
+      pass 2: V69->Y  obj -4.67  H-bonds 0  discrim +0.00
+      pass 2: M73->N  obj -1.28  H-bonds 1  discrim +0.11
+      pass 2: M88->A  obj -0.57  H-bonds 0  discrim +0.00
+      pass 3: I41->H  obj -2.07  H-bonds 0  discrim +0.30
+      pass 3: V61->L  obj -2.76  H-bonds 0  discrim +0.00
+
+9 candidate mutations proposed: V69Y, V61L, I41H, L37Q, M73N, H104F, L63W, M88A, F77Y
+
+validating each candidate by blind re-docking ...
+      (objective = affinity(6PPD-Q) + w x selectivity, lower better)
+      wild type                6PPD-Q  -8.59  6PPD  -8.07  sel -0.53  objective  -9.12
+      +V69Y                    6PPD-Q  -8.59  6PPD  -8.10  sel -0.49  objective  -9.08
+        -> rejected (V69Y); proxy gain did not survive re-docking
+      +V61L                    6PPD-Q  -8.43  6PPD  -7.75  sel -0.69  objective  -9.12
+        -> rejected (V61L); proxy gain did not survive re-docking
+      +I41H                    6PPD-Q  -8.49  6PPD  -7.97  sel -0.52  objective  -9.01
+        -> rejected (I41H); proxy gain did not survive re-docking
+      +L37Q                    6PPD-Q  -7.81  6PPD  -8.18  sel +0.36  objective  -7.45
+        -> rejected (L37Q); proxy gain did not survive re-docking
+      +M73N                    6PPD-Q  -8.74  6PPD  -7.77  sel -0.97  objective  -9.71
+        -> accepted (M73N)
+      +H104F                   6PPD-Q  -8.59  6PPD  -7.79  sel -0.79  objective  -9.38
+        -> rejected (H104F); proxy gain did not survive re-docking
+      +L63W                    6PPD-Q  -8.74  6PPD  -7.76  sel -0.98  objective  -9.72
+        -> rejected (L63W); proxy gain did not survive re-docking
+      +M88A                    6PPD-Q  -8.90  6PPD  -8.14  sel -0.76  objective  -9.66
+        -> rejected (M88A); proxy gain did not survive re-docking
+      +F77Y                    6PPD-Q  -8.78  6PPD  -8.10  sel -0.69  objective  -9.47
+        -> rejected (F77Y); proxy gain did not survive re-docking
+
+accepted 1 of 9 candidates: M73N
+
+re-docking both ligands into the designed pocket (blind) ...
+
+======================================================================
+                         6PPD-Q     6PPD  selectivity
+wild type 1RBP            -8.59    -8.09        -0.50
+designed                  -8.76    -8.09        -0.67
+
+H-bonds to quinone carbonyls: WT 1 -> designed 2 ['ARG121:NH2', 'ASN73:ND2']
+mutations: M73N
+sequence differences: 1
+
+wrote /Users/alec/Documents/6PPD-Quinone-Build/results/design/design_report_1rbp.json

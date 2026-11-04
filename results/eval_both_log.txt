@@ -1,0 +1,24 @@
+preparing shared ligand ensembles (identical for every run) ...
+
+=== 1RBP (3 mutations) 3 seeds x 4 dockings ===
+  seed     11: WT  -8.79/ -8.02  designed  -9.13/ -8.12  (6PPD-Q / 6PPD)
+  seed   2027: WT  -8.70/ -8.39  designed  -7.89/ -8.43  (6PPD-Q / 6PPD)
+  seed  90210: WT  -8.82/ -8.38  designed  -9.12/ -8.41  (6PPD-Q / 6PPD)
+  6PPD-Q   WT -8.77 +/- 0.06   ->  designed -8.71 +/- 0.71
+  selectivity WT -0.50   ->  designed -0.39   (delta +0.11, seed noise 0.71)
+  H-bonds to carbonyls: 1 -> 3  ['ARG121:NH2', 'ARG98:NH2', 'ASN73:ND2']
+
+=== 4IAW (1 mutations) 3 seeds x 4 dockings ===
+  seed     11: WT  -6.64/ -6.36  designed  -7.04/ -6.23  (6PPD-Q / 6PPD)
+  seed   2027: WT  -6.93/ -6.17  designed  -7.05/ -6.17  (6PPD-Q / 6PPD)
+  seed  90210: WT  -7.12/ -5.91  designed  -7.32/ -6.23  (6PPD-Q / 6PPD)
+  6PPD-Q   WT -6.90 +/- 0.24   ->  designed -7.13 +/- 0.16
+  selectivity WT -0.75   ->  designed -0.92   (delta -0.17, seed noise 0.24)
+  H-bonds to carbonyls: 3 -> 3  ['GLN33:NE2', 'SER134:OG', 'SER136:OG']
+
+============================================================================
+scaffold   muts            6PPD-Q     selectivity   d(sel)   noise
+1RBP          3       -8.71 +/-0.71       -0.39         0.11    0.71
+4IAW          1       -7.13 +/-0.16       -0.92        -0.17    0.24
+
+wrote /Users/alec/Documents/6PPD-Quinone-Build/results/evaluation.json

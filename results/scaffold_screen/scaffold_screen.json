@@ -1,0 +1,1252 @@
+{
+  "scaffolds": [
+    {
+      "pdb": "1XKI",
+      "family": "lipocalin",
+      "note": "human tear lipocalin (LCN1), promiscuous lipophile carrier",
+      "title": "CRYSTAL STRUCTURE OF HUMAN TEAR LIPOCALIN/VON EBNERS GLAND PROTEIN",
+      "resolution": 1.8,
+      "chain": "A",
+      "length": 128,
+      "sequence": "DVSGTWYLKAMTVNLESVTPMTLTTLEGGNLEAKVTMSGRCQEVKAVLEKTDEPGKYTADGGKHVAYIIRSHVKDHYIFYSEGEGKPVRGVKLVGRDPKNNLEALEDFEKAAGARGLSTESILIPRQS",
+      "residue_numbers": [
+        12,
+        150
+      ],
+      "n_pockets": 1,
+      "pocket": {
+        "rank": 1,
+        "volume_A3": 376.8,
+        "n_grid_points": 736,
+        "centroid": [
+          22.47,
+          41.59,
+          4.9
+        ],
+        "extents_A": [
+          21.4,
+          15.9,
+          10.8
+        ],
+        "max_buriedness": 7,
+        "n_lining_residues": 45,
+        "hydrophobic_fraction": 0.51,
+        "aromatic_fraction": 0.16,
+        "lining_residues": [
+          "TRP17",
+          "TYR18",
+          "LEU19",
+          "MET22",
+          "THR23",
+          "VAL24",
+          "ASN32",
+          "LEU33",
+          "GLU34",
+          "SER35",
+          "VAL36",
+          "THR37",
+          "PRO38",
+          "MET39",
+          "LEU41",
+          "ALA51",
+          "LYS52",
+          "VAL53",
+          "MET55",
+          "VAL64",
+          "LYS65",
+          "ALA66",
+          "LEU68",
+          "TYR77",
+          "ALA79",
+          "ASP80",
+          "LYS83",
+          "HIS84",
+          "ALA86",
+          "TYR87",
+          "ILE88",
+          "PHE99",
+          "TYR100",
+          "SER101",
+          "GLU102",
+          "GLY103",
+          "GLU104",
+          "VAL110",
+          "ARG111",
+          "GLY112",
+          "VAL113",
+          "LYS114",
+          "VAL116",
+          "LEU139",
+          "GLU142"
+        ]
+      },
+      "fit": {
+        "volume_ratio": 1.29,
+        "longest_pocket_axis_A": 21.4,
+        "ligand_max_dim_A": 12.8,
+        "length_ok": true,
+        "volume_ok": true
+      },
+      "native_ligand_check": null,
+      "docking": {
+        "6PPDQ": {
+          "best_affinity": -6.04,
+          "best_total": -6.04,
+          "strain": 0.0,
+          "terms": {
+            "gauss1": -1.691,
+            "gauss2": -5.265,
+            "repulsion": 0.926,
+            "hydrophobic": -2.06,
+            "hbond": -0.064
+          },
+          "top5": [
+            -6.04,
+            -6.01,
+            -6.25,
+            -5.84,
+            -5.51
+          ]
+        },
+        "6PPD": {
+          "best_affinity": -5.81,
+          "best_total": -5.8,
+          "strain": 0.01,
+          "terms": {
+            "gauss1": -1.86,
+            "gauss2": -4.792,
+            "repulsion": 0.958,
+            "hydrophobic": -2.037,
+            "hbond": -0.11
+          },
+          "top5": [
+            -5.81,
+            -5.81,
+            -5.24,
+            -6.16,
+            -5.13
+          ]
+        }
+      },
+      "selectivity_6PPDQ_vs_6PPD": -0.23
+    },
+    {
+      "pdb": "1L6M",
+      "family": "lipocalin",
+      "note": "human siderocalin / NGAL (LCN2), catecholate-binding calyx",
+      "title": "NEUTROPHIL GELATINASE-ASSOCIATED LIPOCALIN IS A NOVEL BACTERIOSTATIC AGENT THAT INTERFERES",
+      "resolution": 2.4,
+      "chain": "A",
+      "length": 174,
+      "sequence": "TSDLIPAPPLSKVPLQQNFQDNQFQGKWYVVGLAGNAILREDKDPQKMYATIYELKEDKSYNVTSVLFRKKKCDYWIRTFVPGSQPGEFTLGNIKSYPGLTSYLVRVVSTNYNQHAMVFFKKVSQNREYFKITLYGRTKELTSELKENFIRFSKSLGLPENHIVFPVPIDQCID",
+      "residue_numbers": [
+        4,
+        177
+      ],
+      "n_pockets": 1,
+      "pocket": {
+        "rank": 1,
+        "volume_A3": 243.2,
+        "n_grid_points": 475,
+        "centroid": [
+          30.58,
+          79.52,
+          63.59
+        ],
+        "extents_A": [
+          17.3,
+          15.1,
+          10.8
+        ],
+        "max_buriedness": 7,
+        "n_lining_residues": 30,
+        "hydrophobic_fraction": 0.4,
+        "aromatic_fraction": 0.27,
+        "lining_residues": [
+          "VAL33",
+          "LEU36",
+          "GLY38",
+          "ASN39",
+          "ALA40",
+          "ILE41",
+          "LEU42",
+          "GLU44",
+          "GLN49",
+          "TYR52",
+          "THR54",
+          "SER68",
+          "LEU70",
+          "TRP79",
+          "ARG81",
+          "LEU94",
+          "TYR100",
+          "PRO101",
+          "LEU103",
+          "TYR106",
+          "PHE123",
+          "LYS124",
+          "LYS125",
+          "SER127",
+          "ARG130",
+          "TYR132",
+          "PHE133",
+          "LYS134",
+          "THR136",
+          "TYR138"
+        ]
+      },
+      "fit": {
+        "volume_ratio": 0.83,
+        "longest_pocket_axis_A": 17.3,
+        "ligand_max_dim_A": 12.8,
+        "length_ok": true,
+        "volume_ok": false
+      },
+      "native_ligand_check": {
+        "ligand": "DBS",
+        "n_copies": 3,
+        "nearest_copy": "A203",
+        "centroid_distance_A": 2.73,
+        "overlaps": true
+      },
+      "docking": {
+        "6PPDQ": {
+          "best_affinity": -5.39,
+          "best_total": -5.38,
+          "strain": 0.02,
+          "terms": {
+            "gauss1": -2.109,
+            "gauss2": -4.033,
+            "repulsion": 0.625,
+            "hydrophobic": -1.531,
+            "hbond": -0.232
+          },
+          "top5": [
+            -5.39,
+            -5.28,
+            -5.25,
+            -5.26,
+            -5.51
+          ]
+        },
+        "6PPD": {
+          "best_affinity": -5.24,
+          "best_total": -5.23,
+          "strain": 0.01,
+          "terms": {
+            "gauss1": -2.371,
+            "gauss2": -3.831,
+            "repulsion": 0.811,
+            "hydrophobic": -1.682,
+            "hbond": -0.0
+          },
+          "top5": [
+            -5.24,
+            -5.19,
+            -5.27,
+            -5.36,
+            -4.8
+          ]
+        }
+      },
+      "selectivity_6PPDQ_vs_6PPD": -0.15
+    },
+    {
+      "pdb": "3S26",
+      "family": "lipocalin",
+      "note": "murine siderocalin (LCN2)",
+      "title": "CRYSTAL STRUCTURE OF MURINE SIDEROCALIN (LIPOCALIN 2, 24P3)",
+      "resolution": 1.8,
+      "chain": "A",
+      "length": 169,
+      "sequence": "NLIPAPSLLTVPLQPDFRSDQFRGRWYVVGLAGNAVQKKSFTMYSTIYELQENNSYNVTSILVRGCRYWIRTFVPSSRAGQFTLGNMHRYPQVQSYNVQVATTDYNQFAMVFFRKTSENKQYFKITLYGRTKELSPELKERFTRFAKSLGLKDDNIIFSVPTDQCIDNS",
+      "residue_numbers": [
+        6,
+        181
+      ],
+      "n_pockets": 1,
+      "pocket": {
+        "rank": 1,
+        "volume_A3": 103.4,
+        "n_grid_points": 202,
+        "centroid": [
+          10.02,
+          -5.12,
+          -11.37
+        ],
+        "extents_A": [
+          13.7,
+          11.8,
+          7.3
+        ],
+        "max_buriedness": 7,
+        "n_lining_residues": 22,
+        "hydrophobic_fraction": 0.41,
+        "aromatic_fraction": 0.32,
+        "lining_residues": [
+          "LEU36",
+          "GLY38",
+          "ASN39",
+          "ALA40",
+          "VAL41",
+          "TYR52",
+          "THR54",
+          "SER68",
+          "LEU70",
+          "ARG79",
+          "TRP81",
+          "ARG83",
+          "LEU96",
+          "TYR102",
+          "VAL105",
+          "TYR108",
+          "PHE125",
+          "ARG126",
+          "LYS127",
+          "TYR134",
+          "PHE135",
+          "LYS136"
+        ]
+      },
+      "fit": {
+        "volume_ratio": 0.35,
+        "longest_pocket_axis_A": 13.7,
+        "ligand_max_dim_A": 12.8,
+        "length_ok": true,
+        "volume_ok": false
+      },
+      "native_ligand_check": null,
+      "docking": {
+        "6PPDQ": {
+          "best_affinity": -5.3,
+          "best_total": -5.3,
+          "strain": 0.0,
+          "terms": {
+            "gauss1": -1.912,
+            "gauss2": -4.315,
+            "repulsion": 0.486,
+            "hydrophobic": -1.417,
+            "hbond": -0.0
+          },
+          "top5": [
+            -5.3,
+            -5.64,
+            -5.56,
+            -5.49,
+            -5.07
+          ]
+        },
+        "6PPD": {
+          "best_affinity": -6.02,
+          "best_total": -5.77,
+          "strain": 0.99,
+          "terms": {
+            "gauss1": -2.433,
+            "gauss2": -4.374,
+            "repulsion": 0.557,
+            "hydrophobic": -1.884,
+            "hbond": -0.0
+          },
+          "top5": [
+            -6.02,
+            -5.66,
+            -6.29,
+            -5.41,
+            -5.65
+          ]
+        }
+      },
+      "selectivity_6PPDQ_vs_6PPD": 0.72
+    },
+    {
+      "pdb": "4IAW",
+      "family": "lipocalin",
+      "note": "engineered human LCN2 Anticalin (C26) - reprogramming precedent",
+      "title": "ENGINEERED HUMAN LIPOCALIN 2 (C26) IN COMPLEX WITH Y-DTPA",
+      "resolution": 2.4,
+      "chain": "A",
+      "length": 180,
+      "sequence": "QDSTSDLIPAPPLSKVPLQQNFQDNQFHGKWYQVGRAGNAAPREDKDLLKMTAQTYELKEDKSYNVTAVRFRKKMCEYLTMTFVPGSQPGEFTLGNIKSYPGLTSYLVRVVSTNYNQHAMVFFKKVQQNREYFSISLLGRTKELASELKENFIRFSKSLGLPENHIVFPVPIDQCIDGSA",
+      "residue_numbers": [
+        1,
+        180
+      ],
+      "n_pockets": 1,
+      "pocket": {
+        "rank": 1,
+        "volume_A3": 715.8,
+        "n_grid_points": 1398,
+        "centroid": [
+          6.4,
+          -17.42,
+          -9.57
+        ],
+        "extents_A": [
+          21.8,
+          17.3,
+          13.9
+        ],
+        "max_buriedness": 7,
+        "n_lining_residues": 52,
+        "hydrophobic_fraction": 0.44,
+        "aromatic_fraction": 0.19,
+        "lining_residues": [
+          "LEU7",
+          "GLN33",
+          "ARG36",
+          "ALA37",
+          "GLY38",
+          "ASN39",
+          "ALA40",
+          "ALA41",
+          "PRO42",
+          "ARG43",
+          "GLU44",
+          "ASP45",
+          "ASP47",
+          "LEU48",
+          "LEU49",
+          "LYS50",
+          "MET51",
+          "THR52",
+          "GLN54",
+          "TYR56",
+          "VAL66",
+          "THR67",
+          "ALA68",
+          "VAL69",
+          "ARG70",
+          "PHE71",
+          "ARG72",
+          "GLU77",
+          "TYR78",
+          "LEU79",
+          "THR80",
+          "MET81",
+          "PHE83",
+          "LEU94",
+          "TYR100",
+          "PRO101",
+          "GLY102",
+          "LEU103",
+          "TYR106",
+          "PHE123",
+          "LYS124",
+          "LYS125",
+          "GLN127",
+          "TYR132",
+          "PHE133",
+          "SER134",
+          "ILE135",
+          "SER136",
+          "ASN164",
+          "HIS165",
+          "ILE166",
+          "VAL167"
+        ]
+      },
+      "fit": {
+        "volume_ratio": 2.45,
+        "longest_pocket_axis_A": 21.8,
+        "ligand_max_dim_A": 12.8,
+        "length_ok": true,
+        "volume_ok": true
+      },
+      "native_ligand_check": {
+        "ligand": "LIZ",
+        "n_copies": 3,
+        "nearest_copy": "A201",
+        "centroid_distance_A": 4.47,
+        "overlaps": true
+      },
+      "docking": {
+        "6PPDQ": {
+          "best_affinity": -6.91,
+          "best_total": -6.65,
+          "strain": 1.05,
+          "terms": {
+            "gauss1": -2.488,
+            "gauss2": -5.697,
+            "repulsion": 1.405,
+            "hydrophobic": -1.538,
+            "hbond": -1.023
+          },
+          "top5": [
+            -6.91,
+            -6.49,
+            -6.01,
+            -6.32,
+            -5.96
+          ]
+        },
+        "6PPD": {
+          "best_affinity": -5.92,
+          "best_total": -5.92,
+          "strain": 0.0,
+          "terms": {
+            "gauss1": -2.273,
+            "gauss2": -5.319,
+            "repulsion": 0.827,
+            "hydrophobic": -1.234,
+            "hbond": -0.0
+          },
+          "top5": [
+            -5.92,
+            -5.89,
+            -5.79,
+            -5.75,
+            -5.71
+          ]
+        }
+      },
+      "selectivity_6PPDQ_vs_6PPD": -0.99
+    },
+    {
+      "pdb": "1BBP",
+      "family": "lipocalin",
+      "note": "bilin-binding protein, classic Anticalin parent scaffold",
+      "title": "MOLECULAR STRUCTURE OF THE BILIN BINDING PROTEIN (BBP) FROM PIERIS BRASSICAE AFTER REFINEM",
+      "resolution": 2.0,
+      "chain": "A",
+      "length": 173,
+      "sequence": "NVYHDGACPEVKPVDNFDWSNYHGKWWEVAKYPNSVEKYGKCGWAEYTPEGKSVKVSNYHVIHGKEYFIEGTAYPVGDSKIGKIYHKLTYGGVTKENVFNVLSTDNKNYIIGYYCKYDEDKKGHQDFVWVLSRSKVLTGEAKTAVENYLIGSPVVDSQKLVYSDFSEAACKVN",
+      "residue_numbers": [
+        2,
+        178
+      ],
+      "n_pockets": 1,
+      "pocket": {
+        "rank": 1,
+        "volume_A3": 251.4,
+        "n_grid_points": 491,
+        "centroid": [
+          10.32,
+          24.44,
+          40.87
+        ],
+        "extents_A": [
+          20.7,
+          15.8,
+          10.2
+        ],
+        "max_buriedness": 7,
+        "n_lining_residues": 38,
+        "hydrophobic_fraction": 0.39,
+        "aromatic_fraction": 0.42,
+        "lining_residues": [
+          "ASN2",
+          "TYR4",
+          "TYR23",
+          "TRP27",
+          "TRP28",
+          "GLU29",
+          "ASN35",
+          "SER36",
+          "VAL37",
+          "GLU38",
+          "GLY44",
+          "TRP45",
+          "ALA46",
+          "TYR48",
+          "VAL57",
+          "ASN59",
+          "TYR60",
+          "HIS61",
+          "TYR68",
+          "PHE69",
+          "ILE70",
+          "HIS90",
+          "LEU92",
+          "THR93",
+          "TYR94",
+          "GLY95",
+          "VAL97",
+          "THR98",
+          "LYS99",
+          "ASN101",
+          "VAL102",
+          "PHE103",
+          "TYR118",
+          "LYS120",
+          "GLN129",
+          "PHE131",
+          "TRP133",
+          "LEU135"
+        ]
+      },
+      "fit": {
+        "volume_ratio": 0.86,
+        "longest_pocket_axis_A": 20.7,
+        "ligand_max_dim_A": 12.8,
+        "length_ok": true,
+        "volume_ok": false
+      },
+      "native_ligand_check": {
+        "ligand": "BLV",
+        "n_copies": 4,
+        "nearest_copy": "A500",
+        "centroid_distance_A": 1.87,
+        "overlaps": true
+      },
+      "docking": {
+        "6PPDQ": {
+          "best_affinity": -7.78,
+          "best_total": -7.52,
+          "strain": 1.06,
+          "terms": {
+            "gauss1": -2.898,
+            "gauss2": -5.951,
+            "repulsion": 0.934,
+            "hydrophobic": -2.317,
+            "hbond": -0.283
+          },
+          "top5": [
+            -7.78,
+            -7.61,
+            -7.55,
+            -7.34,
+            -7.24
+          ]
+        },
+        "6PPD": {
+          "best_affinity": -7.84,
+          "best_total": -7.84,
+          "strain": 0.01,
+          "terms": {
+            "gauss1": -2.994,
+            "gauss2": -5.593,
+            "repulsion": 1.204,
+            "hydrophobic": -3.209,
+            "hbond": -0.0
+          },
+          "top5": [
+            -7.84,
+            -7.34,
+            -7.53,
+            -7.56,
+            -7.83
+          ]
+        }
+      },
+      "selectivity_6PPDQ_vs_6PPD": 0.06
+    },
+    {
+      "pdb": "1EW3",
+      "error": "no pocket detected"
+    },
+    {
+      "pdb": "1RBP",
+      "family": "lipocalin",
+      "note": "serum retinol-binding protein",
+      "title": "CRYSTALLOGRAPHIC REFINEMENT OF HUMAN SERUM RETINOL BINDING PROTEIN AT 2 ANGSTROMS RESOLUTI",
+      "resolution": 2.0,
+      "chain": "A",
+      "length": 175,
+      "sequence": "ERDCRVSSFRVKENFDKARFSGTWYAMAKKDPEGLFLQDNIVAEFSVDETGQMSATAKGRVRLLNNWDVCADMVGTFTDTEDPAKFKMKYWGVASFLQKGNDDHWIVDTDYDTYAVQYSCRLLNLDGTCADSYSFVFSRDPNGLPPEAQKIVRQRQEELCLARQYRLIVHNGYCD",
+      "residue_numbers": [
+        1,
+        175
+      ],
+      "n_pockets": 2,
+      "pocket": {
+        "rank": 1,
+        "volume_A3": 128.0,
+        "n_grid_points": 250,
+        "centroid": [
+          31.77,
+          19.61,
+          48.39
+        ],
+        "extents_A": [
+          17.5,
+          6.6,
+          6.1
+        ],
+        "max_buriedness": 7,
+        "n_lining_residues": 28,
+        "hydrophobic_fraction": 0.68,
+        "aromatic_fraction": 0.32,
+        "lining_residues": [
+          "LEU35",
+          "PHE36",
+          "LEU37",
+          "ILE41",
+          "ALA43",
+          "PHE45",
+          "ALA55",
+          "THR56",
+          "ALA57",
+          "VAL61",
+          "LEU63",
+          "ALA71",
+          "MET73",
+          "VAL74",
+          "GLY75",
+          "PHE77",
+          "MET88",
+          "TYR90",
+          "PHE96",
+          "LEU97",
+          "GLN98",
+          "ASP102",
+          "HIS104",
+          "GLN117",
+          "ARG121",
+          "TYR133",
+          "PHE135",
+          "PHE137"
+        ]
+      },
+      "fit": {
+        "volume_ratio": 0.44,
+        "longest_pocket_axis_A": 17.5,
+        "ligand_max_dim_A": 12.8,
+        "length_ok": true,
+        "volume_ok": false
+      },
+      "native_ligand_check": {
+        "ligand": "RTL",
+        "n_copies": 1,
+        "nearest_copy": "A183",
+        "centroid_distance_A": 0.48,
+        "overlaps": true
+      },
+      "docking": {
+        "6PPDQ": {
+          "best_affinity": -8.61,
+          "best_total": -7.68,
+          "strain": 3.68,
+          "terms": {
+            "gauss1": -2.751,
+            "gauss2": -7.187,
+            "repulsion": 0.682,
+            "hydrophobic": -2.263,
+            "hbond": -0.106
+          },
+          "top5": [
+            -8.61,
+            -7.34,
+            -5.98,
+            -7.0,
+            -6.43
+          ]
+        },
+        "6PPD": {
+          "best_affinity": -8.15,
+          "best_total": -8.15,
+          "strain": 0.0,
+          "terms": {
+            "gauss1": -2.509,
+            "gauss2": -6.672,
+            "repulsion": 0.606,
+            "hydrophobic": -2.436,
+            "hbond": -0.0
+          },
+          "top5": [
+            -8.15,
+            -7.69,
+            -7.62,
+            -7.23,
+            -7.32
+          ]
+        }
+      },
+      "selectivity_6PPDQ_vs_6PPD": -0.46
+    },
+    {
+      "pdb": "1BEB",
+      "family": "lipocalin",
+      "note": "bovine beta-lactoglobulin",
+      "title": "BOVINE BETA-LACTOGLOBULIN, LATTICE X",
+      "resolution": 1.8,
+      "chain": "A",
+      "length": 156,
+      "sequence": "QTMKGLDIQKVAGTWYSLAMAASDISLLDAQSAPLRVYVEELKPTPEGDLEILLQKWENGECAQKKIIAEKTKIPAVFKIDALNENKVLVLDTDYKKYLLFCMENSAEPEQSLVCQCLVRTPEVDDEALEKFDKALKALPMHIRLSFNPTQLEEQC",
+      "residue_numbers": [
+        5,
+        160
+      ],
+      "n_pockets": 1,
+      "pocket": {
+        "rank": 1,
+        "volume_A3": 60.4,
+        "n_grid_points": 118,
+        "centroid": [
+          -23.63,
+          13.23,
+          -2.89
+        ],
+        "extents_A": [
+          14.7,
+          7.2,
+          4.0
+        ],
+        "max_buriedness": 7,
+        "n_lining_residues": 16,
+        "hydrophobic_fraction": 0.62,
+        "aromatic_fraction": 0.0,
+        "lining_residues": [
+          "GLN5",
+          "THR6",
+          "LEU93",
+          "LEU95",
+          "ASP96",
+          "LEU104",
+          "CYS106",
+          "GLU108",
+          "PRO113",
+          "LEU117",
+          "CYS119",
+          "LYS135",
+          "LYS138",
+          "ALA139",
+          "ALA142",
+          "LEU143"
+        ]
+      },
+      "fit": {
+        "volume_ratio": 0.21,
+        "longest_pocket_axis_A": 14.7,
+        "ligand_max_dim_A": 12.8,
+        "length_ok": true,
+        "volume_ok": false
+      },
+      "native_ligand_check": null,
+      "docking": {
+        "6PPDQ": {
+          "best_affinity": -5.14,
+          "best_total": -5.14,
+          "strain": 0.0,
+          "terms": {
+            "gauss1": -2.435,
+            "gauss2": -4.271,
+            "repulsion": 1.177,
+            "hydrophobic": -1.407,
+            "hbond": -0.0
+          },
+          "top5": [
+            -5.14,
+            -5.23,
+            -4.96,
+            -4.95,
+            -5.22
+          ]
+        },
+        "6PPD": {
+          "best_affinity": -5.19,
+          "best_total": -5.19,
+          "strain": 0.0,
+          "terms": {
+            "gauss1": -2.018,
+            "gauss2": -3.877,
+            "repulsion": 0.665,
+            "hydrophobic": -1.705,
+            "hbond": -0.082
+          },
+          "top5": [
+            -5.19,
+            -5.14,
+            -4.94,
+            -4.83,
+            -5.06
+          ]
+        }
+      },
+      "selectivity_6PPDQ_vs_6PPD": 0.05
+    },
+    {
+      "pdb": "1ADL",
+      "family": "FABP",
+      "note": "adipocyte lipid-binding protein",
+      "title": "ADIPOCYTE LIPID BINDING PROTEIN COMPLEXED WITH ARACHIDONIC ACID: X-RAY CRYSTALLOGRAPHIC AN",
+      "resolution": 1.6,
+      "chain": "A",
+      "length": 129,
+      "sequence": "CDAFVGTWKLVSSENFDDYMKEVGVGFATRKVAGMAKPNIISVNGDLVTIRSESTFKNTEISFKLGVEFDEITADDRKVKSIITLDGGALVQVQKWDGKSTTIKRKRDGDKLVVEVMKGVTSTRVYERA",
+      "residue_numbers": [
+        1,
+        131
+      ],
+      "n_pockets": 1,
+      "pocket": {
+        "rank": 1,
+        "volume_A3": 382.0,
+        "n_grid_points": 746,
+        "centroid": [
+          -46.5,
+          69.4,
+          -8.77
+        ],
+        "extents_A": [
+          21.0,
+          13.7,
+          10.4
+        ],
+        "max_buriedness": 7,
+        "n_lining_residues": 47,
+        "hydrophobic_fraction": 0.45,
+        "aromatic_fraction": 0.11,
+        "lining_residues": [
+          "TRP8",
+          "PHE16",
+          "TYR19",
+          "MET20",
+          "VAL23",
+          "VAL25",
+          "ALA28",
+          "THR29",
+          "ARG30",
+          "VAL32",
+          "ALA33",
+          "ALA36",
+          "PRO38",
+          "ASN39",
+          "ILE41",
+          "ILE42",
+          "ILE51",
+          "ARG52",
+          "SER53",
+          "GLU54",
+          "SER55",
+          "PHE57",
+          "LYS58",
+          "ASN59",
+          "THR60",
+          "GLU61",
+          "ILE62",
+          "GLU72",
+          "ILE73",
+          "THR74",
+          "ALA75",
+          "ASP76",
+          "ASP77",
+          "ARG78",
+          "GLN93",
+          "GLN95",
+          "THR103",
+          "ILE104",
+          "ARG106",
+          "LEU113",
+          "VAL115",
+          "GLU116",
+          "VAL118",
+          "SER124",
+          "THR125",
+          "ARG126",
+          "TYR128"
+        ]
+      },
+      "fit": {
+        "volume_ratio": 1.31,
+        "longest_pocket_axis_A": 21.0,
+        "ligand_max_dim_A": 12.8,
+        "length_ok": true,
+        "volume_ok": true
+      },
+      "native_ligand_check": {
+        "ligand": "ACD",
+        "n_copies": 1,
+        "nearest_copy": "A135",
+        "centroid_distance_A": 2.01,
+        "overlaps": true
+      },
+      "docking": {
+        "6PPDQ": {
+          "best_affinity": -7.89,
+          "best_total": -7.63,
+          "strain": 1.05,
+          "terms": {
+            "gauss1": -2.129,
+            "gauss2": -6.44,
+            "repulsion": 1.164,
+            "hydrophobic": -1.847,
+            "hbond": -1.412
+          },
+          "top5": [
+            -7.89,
+            -7.56,
+            -7.73,
+            -7.44,
+            -7.17
+          ]
+        },
+        "6PPD": {
+          "best_affinity": -7.88,
+          "best_total": -7.87,
+          "strain": 0.01,
+          "terms": {
+            "gauss1": -2.316,
+            "gauss2": -6.264,
+            "repulsion": 1.004,
+            "hydrophobic": -2.642,
+            "hbond": -0.421
+          },
+          "top5": [
+            -7.88,
+            -6.98,
+            -6.85,
+            -7.03,
+            -6.78
+          ]
+        }
+      },
+      "selectivity_6PPDQ_vs_6PPD": -0.01
+    },
+    {
+      "pdb": "1LIB",
+      "family": "FABP",
+      "note": "adipocyte lipid-binding protein, apo",
+      "title": "THE ADIPOCYTE LIPID-BINDING PROTEIN AT 1.6 ANGSTROMS RESOLUTION: CRYSTAL STRUCTURES OF THE",
+      "resolution": 1.7,
+      "chain": "A",
+      "length": 131,
+      "sequence": "CDAFVGTWKLVSSENFDDYMKEVGVGFATRKVAGMAKPNMIISVNGDLVTIRSESTFKNTEISFKLGVEFDEITADDRKVKSIITLDGGALVQVQKWDGKSTTIKRKRDGDKLVVECVMKGVTSTRVYERA",
+      "residue_numbers": [
+        1,
+        131
+      ],
+      "n_pockets": 1,
+      "pocket": {
+        "rank": 1,
+        "volume_A3": 232.4,
+        "n_grid_points": 454,
+        "centroid": [
+          -45.97,
+          70.25,
+          -8.31
+        ],
+        "extents_A": [
+          11.0,
+          10.4,
+          8.7
+        ],
+        "max_buriedness": 7,
+        "n_lining_residues": 37,
+        "hydrophobic_fraction": 0.46,
+        "aromatic_fraction": 0.11,
+        "lining_residues": [
+          "PHE16",
+          "TYR19",
+          "MET20",
+          "VAL23",
+          "VAL25",
+          "THR29",
+          "VAL32",
+          "ALA33",
+          "ALA36",
+          "LYS37",
+          "PRO38",
+          "ASN39",
+          "MET40",
+          "ILE51",
+          "ARG52",
+          "SER53",
+          "SER55",
+          "PHE57",
+          "LYS58",
+          "ASN59",
+          "THR60",
+          "GLU61",
+          "ILE62",
+          "GLU72",
+          "ILE73",
+          "THR74",
+          "ALA75",
+          "ASP76",
+          "ARG78",
+          "GLN93",
+          "GLN95",
+          "ILE104",
+          "ARG106",
+          "VAL115",
+          "CYS117",
+          "ARG126",
+          "TYR128"
+        ]
+      },
+      "fit": {
+        "volume_ratio": 0.8,
+        "longest_pocket_axis_A": 11.0,
+        "ligand_max_dim_A": 12.8,
+        "length_ok": true,
+        "volume_ok": false
+      },
+      "native_ligand_check": null,
+      "docking": {
+        "6PPDQ": {
+          "best_affinity": -4.14,
+          "best_total": -4.14,
+          "strain": 0.0,
+          "terms": {
+            "gauss1": -2.908,
+            "gauss2": -6.482,
+            "repulsion": 6.01,
+            "hydrophobic": -1.585,
+            "hbond": -0.622
+          },
+          "top5": [
+            -4.14,
+            -4.05,
+            -3.8,
+            -4.16,
+            -4.27
+          ]
+        },
+        "6PPD": {
+          "best_affinity": -4.56,
+          "best_total": -4.56,
+          "strain": 0.0,
+          "terms": {
+            "gauss1": -2.312,
+            "gauss2": -5.849,
+            "repulsion": 3.646,
+            "hydrophobic": -1.645,
+            "hbond": -0.0
+          },
+          "top5": [
+            -4.56,
+            -5.08,
+            -4.35,
+            -5.31,
+            -4.27
+          ]
+        }
+      },
+      "selectivity_6PPDQ_vs_6PPD": 0.42
+    },
+    {
+      "pdb": "1D4A",
+      "family": "flavoenzyme",
+      "note": "human NQO1 - natural quinone-binding site (FAD-dependent)",
+      "title": "CRYSTAL STRUCTURE OF HUMAN NAD[P]H-QUINONE OXIDOREDUCTASE AT 1.7 A RESOLUTION",
+      "resolution": 1.7,
+      "chain": "A",
+      "length": 273,
+      "sequence": "VGRRALIVLAHSERTSFNYAMKEAAAAALKKKGWEVVESDLYAMNFNPIISRKDITGKLKDPANFQYPAESVLAYKEGHLSPDIVAEQKKLEAADLVIFQFPLQWFGVPAILKGWFERVFIGEFAYTYAAMYDKGPFRSKKAVLSITTGGSGSMYSLQGIHGDMNVILWPIQSGILHFCGFQVLEPQLTYSIGHTPADARIQILEGWKKRLENIWDETPLYFAPSSLFDLNFQAGFLMKKEVQDEEKNKKFGLSVGHHLGKSIPTDNQIKARK",
+      "residue_numbers": [
+        1,
+        273
+      ],
+      "n_pockets": 1,
+      "pocket": {
+        "rank": 1,
+        "volume_A3": 91.6,
+        "n_grid_points": 179,
+        "centroid": [
+          1.43,
+          10.97,
+          1.85
+        ],
+        "extents_A": [
+          10.2,
+          5.7,
+          5.1
+        ],
+        "max_buriedness": 7,
+        "n_lining_residues": 17,
+        "hydrophobic_fraction": 0.59,
+        "aromatic_fraction": 0.29,
+        "lining_residues": [
+          "ILE50",
+          "TYR67",
+          "PRO68",
+          "SER71",
+          "VAL72",
+          "LYS113",
+          "PHE116",
+          "GLU117",
+          "PHE120",
+          "ILE121",
+          "GLY122",
+          "TYR126",
+          "PRO170",
+          "GLY174",
+          "ILE175",
+          "PHE178",
+          "CYS179"
+        ]
+      },
+      "fit": {
+        "volume_ratio": 0.31,
+        "longest_pocket_axis_A": 10.2,
+        "ligand_max_dim_A": 12.8,
+        "length_ok": true,
+        "volume_ok": false
+      },
+      "native_ligand_check": {
+        "ligand": "FAD",
+        "n_copies": 4,
+        "nearest_copy": "C603",
+        "centroid_distance_A": 12.66,
+        "overlaps": false
+      },
+      "docking": {
+        "6PPDQ": {
+          "best_affinity": -5.49,
+          "best_total": -5.49,
+          "strain": 0.0,
+          "terms": {
+            "gauss1": -1.792,
+            "gauss2": -4.465,
+            "repulsion": 0.423,
+            "hydrophobic": -1.571,
+            "hbond": -0.007
+          },
+          "top5": [
+            -5.49,
+            -5.35,
+            -5.32,
+            -5.62,
+            -5.18
+          ]
+        },
+        "6PPD": {
+          "best_affinity": -5.82,
+          "best_total": -5.82,
+          "strain": 0.0,
+          "terms": {
+            "gauss1": -1.592,
+            "gauss2": -4.573,
+            "repulsion": 0.387,
+            "hydrophobic": -1.885,
+            "hbond": -0.201
+          },
+          "top5": [
+            -5.82,
+            -5.68,
+            -5.94,
+            -5.53,
+            -5.47
+          ]
+        }
+      },
+      "selectivity_6PPDQ_vs_6PPD": 0.33
+    }
+  ],
+  "ligands": {
+    "6PPDQ": {
+      "volume_A3": 291.8,
+      "shape": {
+        "principal_extents_A": [
+          12.53,
+          4.78,
+          4.03
+        ],
+        "radius_of_gyration_A": 4.18,
+        "max_dimension_A": 12.76
+      }
+    },
+    "6PPD": {
+      "volume_A3": 280.0,
+      "shape": {
+        "principal_extents_A": [
+          12.91,
+          4.0,
+          3.6
+        ],
+        "radius_of_gyration_A": 4.22,
+        "max_dimension_A": 13.05
+      }
+    }
+  }
+}

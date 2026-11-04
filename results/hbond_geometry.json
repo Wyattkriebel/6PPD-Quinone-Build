@@ -1,0 +1,196 @@
+{
+  "criteria": {
+    "h_acceptor_max_A": 2.5,
+    "dha_angle_min_deg": 120.0,
+    "distance_only_window_A": [
+      2.5,
+      3.5
+    ]
+  },
+  "cases": [
+    {
+      "receptor": "1RBP_wt.pdbqt",
+      "pose": "1RBP_wt_6PPDQ.sdf",
+      "n_distance_only": 2,
+      "n_passing_geometry": 1,
+      "n_refuted_fixed_donor": 1,
+      "n_inconclusive_rotatable": 0,
+      "contacts": [
+        {
+          "carbonyl": 1,
+          "donor": "ARG121:NH2",
+          "heavy_distance_A": 3.38,
+          "h_distance_A": 2.45,
+          "dha_angle_deg": 150.0,
+          "passes_geometry": true,
+          "donor_h_fixed": true,
+          "verdict": "hydrogen bond"
+        },
+        {
+          "carbonyl": 1,
+          "donor": "ARG121:NH2",
+          "heavy_distance_A": 3.38,
+          "h_distance_A": 3.76,
+          "dha_angle_deg": 60.8,
+          "passes_geometry": false,
+          "donor_h_fixed": true,
+          "verdict": "not a hydrogen bond"
+        }
+      ],
+      "structure": "1RBP wild type"
+    },
+    {
+      "receptor": "1RBP_designed.pdbqt",
+      "pose": "1RBP_designed_6PPDQ.sdf",
+      "n_distance_only": 4,
+      "n_passing_geometry": 1,
+      "n_refuted_fixed_donor": 3,
+      "n_inconclusive_rotatable": 0,
+      "contacts": [
+        {
+          "carbonyl": 1,
+          "donor": "ARG121:NH2",
+          "heavy_distance_A": 3.41,
+          "h_distance_A": 2.49,
+          "dha_angle_deg": 149.6,
+          "passes_geometry": true,
+          "donor_h_fixed": true,
+          "verdict": "hydrogen bond"
+        },
+        {
+          "carbonyl": 1,
+          "donor": "ARG121:NH2",
+          "heavy_distance_A": 3.41,
+          "h_distance_A": 3.79,
+          "dha_angle_deg": 61.4,
+          "passes_geometry": false,
+          "donor_h_fixed": true,
+          "verdict": "not a hydrogen bond"
+        },
+        {
+          "carbonyl": 2,
+          "donor": "ASN73:ND2",
+          "heavy_distance_A": 3.34,
+          "h_distance_A": 3.93,
+          "dha_angle_deg": 48.2,
+          "passes_geometry": false,
+          "donor_h_fixed": true,
+          "verdict": "not a hydrogen bond"
+        },
+        {
+          "carbonyl": 2,
+          "donor": "ASN73:ND2",
+          "heavy_distance_A": 3.34,
+          "h_distance_A": 3.1,
+          "dha_angle_deg": 93.9,
+          "passes_geometry": false,
+          "donor_h_fixed": true,
+          "verdict": "not a hydrogen bond"
+        }
+      ],
+      "structure": "1RBP designed"
+    },
+    {
+      "receptor": "4IAW_wt.pdbqt",
+      "pose": "4IAW_wt_6PPDQ.sdf",
+      "n_distance_only": 4,
+      "n_passing_geometry": 0,
+      "n_refuted_fixed_donor": 2,
+      "n_inconclusive_rotatable": 2,
+      "contacts": [
+        {
+          "carbonyl": 2,
+          "donor": "GLN33:NE2",
+          "heavy_distance_A": 3.16,
+          "h_distance_A": 2.97,
+          "dha_angle_deg": 90.8,
+          "passes_geometry": false,
+          "donor_h_fixed": true,
+          "verdict": "not a hydrogen bond"
+        },
+        {
+          "carbonyl": 2,
+          "donor": "GLN33:NE2",
+          "heavy_distance_A": 3.16,
+          "h_distance_A": 2.74,
+          "dha_angle_deg": 104.8,
+          "passes_geometry": false,
+          "donor_h_fixed": true,
+          "verdict": "not a hydrogen bond"
+        },
+        {
+          "carbonyl": 2,
+          "donor": "SER134:OG",
+          "heavy_distance_A": 3.47,
+          "h_distance_A": 2.59,
+          "dha_angle_deg": 148.1,
+          "passes_geometry": false,
+          "donor_h_fixed": false,
+          "verdict": "inconclusive (rotatable donor)"
+        },
+        {
+          "carbonyl": 2,
+          "donor": "SER136:OG",
+          "heavy_distance_A": 2.94,
+          "h_distance_A": 2.81,
+          "dha_angle_deg": 87.9,
+          "passes_geometry": false,
+          "donor_h_fixed": false,
+          "verdict": "inconclusive (rotatable donor)"
+        }
+      ],
+      "structure": "4IAW wild type"
+    },
+    {
+      "receptor": "4IAW_designed.pdbqt",
+      "pose": "4IAW_designed_6PPDQ.sdf",
+      "n_distance_only": 4,
+      "n_passing_geometry": 0,
+      "n_refuted_fixed_donor": 3,
+      "n_inconclusive_rotatable": 1,
+      "contacts": [
+        {
+          "carbonyl": 1,
+          "donor": "ARG40:NE",
+          "heavy_distance_A": 3.07,
+          "h_distance_A": 3.35,
+          "dha_angle_deg": 65.3,
+          "passes_geometry": false,
+          "donor_h_fixed": true,
+          "verdict": "not a hydrogen bond"
+        },
+        {
+          "carbonyl": 2,
+          "donor": "GLN33:NE2",
+          "heavy_distance_A": 3.14,
+          "h_distance_A": 2.94,
+          "dha_angle_deg": 91.2,
+          "passes_geometry": false,
+          "donor_h_fixed": true,
+          "verdict": "not a hydrogen bond"
+        },
+        {
+          "carbonyl": 2,
+          "donor": "GLN33:NE2",
+          "heavy_distance_A": 3.14,
+          "h_distance_A": 2.73,
+          "dha_angle_deg": 103.6,
+          "passes_geometry": false,
+          "donor_h_fixed": true,
+          "verdict": "not a hydrogen bond"
+        },
+        {
+          "carbonyl": 2,
+          "donor": "SER136:OG",
+          "heavy_distance_A": 2.98,
+          "h_distance_A": 2.82,
+          "dha_angle_deg": 89.1,
+          "passes_geometry": false,
+          "donor_h_fixed": false,
+          "verdict": "inconclusive (rotatable donor)"
+        }
+      ],
+      "structure": "4IAW designed"
+    }
+  ]
+}

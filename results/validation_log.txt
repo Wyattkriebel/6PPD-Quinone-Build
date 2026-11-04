@@ -1,0 +1,23 @@
+
+=== re-docking DQN into 1QRD ===
+    duroquinone in quinone reductase - a para-quinone stacked on FAD; the chemistry closest to 6PPD-quinone
+    cofactors kept: ['FAD274A (3.0 A)']
+    top-pose RMSD 1.59 A   best-of-5 1.47 A (rank 4)   score -5.93  -> PASS
+
+=== re-docking RTL into 1RBP ===
+    retinol in serum retinol-binding protein - a hydrophobic ligand in a lipocalin calyx, the scaffold class used for design
+    cofactors kept: none
+    top-pose RMSD 0.38 A   best-of-5 0.38 A (rank 1)   score -8.66  -> PASS
+
+=== re-docking BEN into 3PTB ===
+    benzamidine in trypsin - classic rigid-ligand benchmark
+    cofactors kept: none
+    top-pose RMSD 1.12 A   best-of-5 0.45 A (rank 2)   score -5.63  -> PASS
+
+=== re-docking BTN into 1STP ===
+    biotin in streptavidin - classic high-affinity benchmark
+    cofactors kept: none
+    top-pose RMSD 0.88 A   best-of-5 0.88 A (rank 1)   score -7.27  -> PASS
+
+4/4 cases recovered the crystal pose as the top-ranked solution
+wrote /Users/alec/Documents/6PPD-Quinone-Build/results/validation/docking_validation.json

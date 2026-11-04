@@ -1,0 +1,35 @@
+(S)-6PPD-quinone: 40 conformers, single configuration confirmed
+(R)-6PPD-quinone: 40 conformers, single configuration confirmed
+
+=== 1RBP wild type ===
+         S:  -8.59   -8.59   -9.35   best  -9.35
+         R:  -7.77   -7.76   -7.78   best  -7.78
+   racemic:  -8.59   -8.60   -8.60   best  -8.60
+  -> prefers (S) by 1.57 kcal/mol
+
+=== 1RBP designed ===
+         S:  -8.76   -8.76   -9.42   best  -9.42
+         R:  -7.97   -7.97   -7.95   best  -7.97
+   racemic:  -8.75   -8.77   -8.76   best  -8.77
+  -> prefers (S) by 1.45 kcal/mol
+
+=== 4IAW wild type ===
+         S:  -6.78   -6.94   -6.65   best  -6.94
+         R:  -6.06   -6.45   -7.12   best  -7.12
+   racemic:  -7.11   -7.11   -6.70   best  -7.11
+  -> prefers (R) by 0.18 kcal/mol
+
+=== 4IAW designed ===
+         S:  -7.64   -7.63   -7.63   best  -7.64
+         R:  -7.66   -7.41   -7.81   best  -7.81
+   racemic:  -7.84   -7.77   -7.86   best  -7.86
+  -> prefers (R) by 0.17 kcal/mol
+
+========================================================================
+structure                  (R)       (S)   racemic       prefers
+1RBP wild type           -7.78     -9.35     -8.60   (S) by 1.57
+1RBP designed            -7.97     -9.42     -8.77   (S) by 1.45
+4IAW wild type           -7.12     -6.94     -7.11   (R) by 0.18
+4IAW designed            -7.81     -7.64     -7.86   (R) by 0.17
+
+wrote /Users/alec/Documents/6PPD-Quinone-Build/results/stereochemistry.json

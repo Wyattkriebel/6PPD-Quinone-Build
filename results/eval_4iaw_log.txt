@@ -1,0 +1,16 @@
+preparing shared ligand ensembles (identical for every run) ...
+
+=== 4IAW (4 mutations) 4 seeds x 4 dockings ===
+  seed     11: WT  -6.92/ -6.72  designed  -7.80/ -6.96  (6PPD-Q / 6PPD)
+  seed   2027: WT  -6.31/ -5.88  designed  -7.78/ -6.53  (6PPD-Q / 6PPD)
+  seed  90210: WT  -6.92/ -6.05  designed  -7.84/ -6.72  (6PPD-Q / 6PPD)
+  seed   4242: WT  -6.91/ -6.68  designed  -7.78/ -7.17  (6PPD-Q / 6PPD)
+  6PPD-Q   WT -6.76 +/- 0.30   ->  designed -7.80 +/- 0.03
+  selectivity WT -0.43   ->  designed -0.95   (delta -0.46, seed noise 0.30)
+  H-bonds to carbonyls: 2 -> 3  ['ARG40:NE', 'GLN33:NE2', 'SER136:OG']
+
+============================================================================
+scaffold   muts            6PPD-Q     selectivity   d(sel)   noise
+4IAW          4       -7.80 +/-0.03       -0.95        -0.46    0.30
+
+wrote /Users/alec/Documents/6PPD-Quinone-Build/results/evaluation_nconfs180_seeds4.json

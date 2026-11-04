@@ -1,0 +1,166 @@
+{
+  "cases": [
+    {
+      "pdb_id": "1QRD",
+      "ligand": "DQN",
+      "note": "duroquinone in quinone reductase - a para-quinone stacked on FAD; the chemistry closest to 6PPD-quinone",
+      "n_ligand_heavy_atoms": 12,
+      "receptor_atoms": 4415,
+      "cofactors_included": [
+        "FAD274A (3.0 A)"
+      ],
+      "cofactors_requested": [
+        "FAD"
+      ],
+      "box_size_A": [
+        18.0,
+        18.7,
+        18.2
+      ],
+      "top_pose_rmsd_A": 1.59,
+      "best_of_top5_rmsd_A": 1.47,
+      "rmsd_rank_of_best": 4,
+      "top_pose_score": -5.93,
+      "score_breakdown": {
+        "inter": -5.929,
+        "affinity": -5.929,
+        "n_rot": 0,
+        "raw": {
+          "gauss1": 60.209,
+          "gauss2": 442.26,
+          "repulsion": 0.298,
+          "hydrophobic": 49.127,
+          "hbond": 0.058
+        },
+        "weighted": {
+          "gauss1": -2.142,
+          "gauss2": -2.28,
+          "repulsion": 0.251,
+          "hydrophobic": -1.723,
+          "hbond": -0.034
+        }
+      },
+      "success_top1": true,
+      "success_top5": true
+    },
+    {
+      "pdb_id": "1RBP",
+      "ligand": "RTL",
+      "note": "retinol in serum retinol-binding protein - a hydrophobic ligand in a lipocalin calyx, the scaffold class used for design",
+      "n_ligand_heavy_atoms": 21,
+      "receptor_atoms": 1408,
+      "cofactors_included": [],
+      "cofactors_requested": [],
+      "box_size_A": [
+        23.9,
+        18.8,
+        25.9
+      ],
+      "top_pose_rmsd_A": 0.38,
+      "best_of_top5_rmsd_A": 0.38,
+      "rmsd_rank_of_best": 1,
+      "top_pose_score": -8.66,
+      "score_breakdown": {
+        "inter": -11.7,
+        "affinity": -8.662,
+        "n_rot": 6,
+        "raw": {
+          "gauss1": 66.074,
+          "gauss2": 1383.183,
+          "repulsion": 0.715,
+          "hydrophobic": 80.36,
+          "hbond": 0.0
+        },
+        "weighted": {
+          "gauss1": -2.351,
+          "gauss2": -7.132,
+          "repulsion": 0.601,
+          "hydrophobic": -2.818,
+          "hbond": -0.0
+        }
+      },
+      "success_top1": true,
+      "success_top5": true
+    },
+    {
+      "pdb_id": "3PTB",
+      "ligand": "BEN",
+      "note": "benzamidine in trypsin - classic rigid-ligand benchmark",
+      "n_ligand_heavy_atoms": 9,
+      "receptor_atoms": 1629,
+      "cofactors_included": [],
+      "cofactors_requested": [],
+      "box_size_A": [
+        15.9,
+        17.9,
+        18.5
+      ],
+      "top_pose_rmsd_A": 1.12,
+      "best_of_top5_rmsd_A": 0.45,
+      "rmsd_rank_of_best": 2,
+      "top_pose_score": -5.63,
+      "score_breakdown": {
+        "inter": -5.954,
+        "affinity": -5.625,
+        "n_rot": 1,
+        "raw": {
+          "gauss1": 55.975,
+          "gauss2": 604.148,
+          "repulsion": 1.281,
+          "hydrophobic": 4.884,
+          "hbond": 2.983
+        },
+        "weighted": {
+          "gauss1": -1.992,
+          "gauss2": -3.115,
+          "repulsion": 1.076,
+          "hydrophobic": -0.171,
+          "hbond": -1.752
+        }
+      },
+      "success_top1": true,
+      "success_top5": true
+    },
+    {
+      "pdb_id": "1STP",
+      "ligand": "BTN",
+      "note": "biotin in streptavidin - classic high-affinity benchmark",
+      "n_ligand_heavy_atoms": 16,
+      "receptor_atoms": 901,
+      "cofactors_included": [],
+      "cofactors_requested": [],
+      "box_size_A": [
+        20.5,
+        20.0,
+        21.5
+      ],
+      "top_pose_rmsd_A": 0.88,
+      "best_of_top5_rmsd_A": 0.88,
+      "rmsd_rank_of_best": 1,
+      "top_pose_score": -7.27,
+      "score_breakdown": {
+        "inter": -9.393,
+        "affinity": -7.268,
+        "n_rot": 5,
+        "raw": {
+          "gauss1": 80.734,
+          "gauss2": 994.023,
+          "repulsion": 2.944,
+          "hydrophobic": 25.764,
+          "hbond": 5.048
+        },
+        "weighted": {
+          "gauss1": -2.872,
+          "gauss2": -5.125,
+          "repulsion": 2.473,
+          "hydrophobic": -0.904,
+          "hbond": -2.965
+        }
+      },
+      "success_top1": true,
+      "success_top5": true
+    }
+  ],
+  "n_cases": 4,
+  "n_top1_success": 4
+}

@@ -1,0 +1,56 @@
+AutoDock Vina v1.2.7
+
+preparing ligand inputs ...
+  6PPDQ: 6PPDQ.pdbqt
+  6PPD: 6PPD.pdbqt
+
+========================================================================
+A. scoring-function agreement: in-repo engine vs official Vina
+========================================================================
+  1RBP  wt        pose 1: in-repo  -8.588   Vina  -8.584   diff -0.004
+  1RBP  wt        pose 2: in-repo  -7.916   Vina  -7.913   diff -0.003
+  1RBP  wt        pose 3: in-repo  -7.368   Vina  -7.370   diff +0.002
+  1RBP  wt        pose 4: in-repo  -5.987   Vina  -5.992   diff +0.005
+  1RBP  wt        pose 5: in-repo  -7.081   Vina  -7.076   diff -0.005
+  1RBP  designed  pose 1: in-repo  -8.756   Vina  -8.755   diff -0.001
+  1RBP  designed  pose 2: in-repo  -7.990   Vina  -7.988   diff -0.002
+  1RBP  designed  pose 3: in-repo  -7.471   Vina  -7.465   diff -0.006
+  1RBP  designed  pose 4: in-repo  -6.034   Vina  -6.024   diff -0.010
+  1RBP  designed  pose 5: in-repo  -7.106   Vina  -7.104   diff -0.002
+  4IAW  wt        pose 1: in-repo  -7.104   Vina  -7.103   diff -0.001
+  4IAW  wt        pose 2: in-repo  -6.930   Vina  -6.931   diff +0.001
+  4IAW  wt        pose 3: in-repo  -6.847   Vina  -6.839   diff -0.008
+  4IAW  wt        pose 4: in-repo  -6.264   Vina  -6.265   diff +0.001
+  4IAW  wt        pose 5: in-repo  -6.298   Vina  -6.292   diff -0.006
+  4IAW  designed  pose 1: in-repo  -7.842   Vina  -7.843   diff +0.001
+  4IAW  designed  pose 2: in-repo  -7.756   Vina  -7.757   diff +0.001
+  4IAW  designed  pose 3: in-repo  -6.752   Vina  -6.748   diff -0.004
+  4IAW  designed  pose 4: in-repo  -6.924   Vina  -6.923   diff -0.001
+  4IAW  designed  pose 5: in-repo  -6.652   Vina  -6.651   diff -0.001
+
+  n = 20 poses
+  mean signed difference   -0.002 kcal/mol
+  mean absolute difference  0.003 kcal/mol
+  max absolute difference   0.010 kcal/mol
+  Pearson r                 1.0000
+
+========================================================================
+B. independent re-docking by official Vina (exhaustiveness 32, 3 seeds)
+========================================================================
+  1RBP  wild_type  6PPDQ :   -9.71    -9.73    -9.72   best   -9.73
+  1RBP  wild_type  6PPD  :   -8.94    -8.97    -8.97   best   -8.97
+  1RBP  designed   6PPDQ :   -9.76    -9.75    -9.78   best   -9.78
+  1RBP  designed   6PPD  :   -8.90    -8.96    -8.93   best   -8.96
+  -> 1RBP: delta affinity -0.05, delta selectivity -0.06
+  4IAW  wild_type  6PPDQ :   -7.41    -7.37    -7.34   best   -7.41
+  4IAW  wild_type  6PPD  :   -6.94    -6.70    -6.68   best   -6.94
+  4IAW  designed   6PPDQ :   -8.25    -8.22    -8.29   best   -8.29
+  4IAW  designed   6PPD  :   -7.40    -7.42    -7.42   best   -7.42
+  -> 4IAW: delta affinity -0.87, delta selectivity -0.39
+
+------------------------------------------------------------------------
+scaffold     6PPD-Q wt  6PPD-Q des   d(aff)   sel wt  sel des   d(sel)
+1RBP             -9.73       -9.78    -0.05    -0.76    -0.82    -0.06
+4IAW             -7.41       -8.29    -0.87    -0.47    -0.86    -0.39
+
+wrote /Users/alec/Documents/6PPD-Quinone-Build/results/vina_crosscheck.json

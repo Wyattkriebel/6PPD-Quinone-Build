@@ -1,0 +1,7 @@
+{
+  "workdir": "/Users/alec/Documents/6PPD-Quinone-Build/results/denovo",
+  "ligand_sdf": "/Users/alec/Documents/6PPD-Quinone-Build/results/denovo/6PPDQ_ligand.sdf",
+  "n_designs": 1000,
+  "contig": "70-110",
+  "ligand_code": "PDQ"
+}

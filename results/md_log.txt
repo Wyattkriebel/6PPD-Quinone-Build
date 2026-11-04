@@ -1,0 +1,7 @@
+
+=== 4IAW designed: 0.5 ns x 2 replicas, tracking residues [167, 40, 123, 106] ===
+    replica 1: CA RMSD mean 5.34 A (final 9.33), pocket 530.7 A^3
+        residue 167: side-chain RMSD mean 5.44 / max 7.36 A, chi1 -43.4 +/- 9.5 deg
+        residue 40: side-chain RMSD mean 5.74 / max 9.13 A, chi1 63.7 +/- 9.7 deg
+        residue 123: side-chain RMSD mean 1.47 / max 2.67 A, chi1 -60.0 +/- 10.7 deg
+        residue 106: side-chain RMSD mean 2.34 / max 4.38 A, chi1 -127.8 +/- 107.0 deg
